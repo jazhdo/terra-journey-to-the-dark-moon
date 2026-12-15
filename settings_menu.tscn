@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://x71tbqws32x6"]
+
+[ext_resource type="Theme" uid="uid://co0wy53scmq5p" path="res://settings_theme.tres" id="1_ufg0w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85llr"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cms5r"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhdvr"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="SettingsMenu" type="MarginContainer" unique_id=1429895398]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Settings" type="VBoxContainer" parent="." unique_id=1404740109]
+layout_mode = 2
+theme = ExtResource("1_ufg0w")
+theme_override_constants/separation = 30
+
+[node name="Upper" type="HBoxContainer" parent="Settings" unique_id=585995651]
+custom_minimum_size = Vector2(0, 91)
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="TitleBox" type="Panel" parent="Settings/Upper" unique_id=85007174]
+custom_minimum_size = Vector2(0, 91)
+custom_maximum_size = Vector2(-1, 91)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="Settings/Upper/TitleBox" unique_id=1817883803]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 1.0
+offset_right = 258.0
+offset_bottom = 84.0
+theme_override_font_sizes/font_size = 60
+text = "Settings"
+
+[node name="ExitBox" type="Panel" parent="Settings/Upper" unique_id=2046797515]
+custom_minimum_size = Vector2(91, 91)
+custom_maximum_size = Vector2(91, 91)
+layout_mode = 2
+
+[node name="ExitButton" type="Button" parent="Settings/Upper/ExitBox" unique_id=327575320]
+layout_mode = 0
+offset_right = 91.0
+offset_bottom = 91.0
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_85llr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cms5r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bhdvr")
+text = "X"
+
+[node name="Choices" type="Panel" parent="Settings" unique_id=1568097620]
+custom_minimum_size = Vector2(0, 499)
+layout_mode = 2

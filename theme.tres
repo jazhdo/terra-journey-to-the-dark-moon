@@ -35,10 +35,46 @@ expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1x85"]
+content_margin_left = 60.0
+content_margin_top = 5.0
+content_margin_right = 60.0
+content_margin_bottom = 5.0
+bg_color = Color(0.182, 0.6309333, 0.91, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.18431373, 0.63529414, 0.9137255, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+shadow_color = Color(0.1183, 0.60651493, 0.91, 0.2509804)
+shadow_size = 11
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cjfk0"]
+content_margin_left = 60.0
+content_margin_top = 5.0
+content_margin_right = 60.0
+content_margin_bottom = 5.0
+bg_color = Color(0.182, 0.6309333, 0.91, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.18431373, 0.63529414, 0.9137255, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+shadow_color = Color(0.1183, 0.60651493, 0.91, 0.2901961)
+shadow_size = 11
+
 [resource]
 Button/font_sizes/font_size = 46
 Button/styles/disabled = SubResource("StyleBoxFlat_dch0g")
 Button/styles/focus = SubResource("StyleBoxFlat_ungt3")
-Button/styles/hover = ExtResource("1_e1x85")
+Button/styles/hover = SubResource("StyleBoxFlat_e1x85")
 Button/styles/normal = ExtResource("1_e1x85")
-Button/styles/pressed = ExtResource("1_e1x85")
+Button/styles/pressed = SubResource("StyleBoxFlat_cjfk0")

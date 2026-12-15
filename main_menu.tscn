@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://btjxibp7fjpkd"]
 
 [ext_resource type="LabelSettings" uid="uid://dxak7q71lv57m" path="res://title.tres" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://byoy6jj8p37rn" path="res://main_menu.gd" id="1_fu7sn"]
 [ext_resource type="Theme" uid="uid://cc2peaty0ntas" path="res://theme.tres" id="2_7vrkn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7vrkn"]
@@ -26,6 +27,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_fu7sn")
 
 [node name="Background" type="ColorRect" parent="." unique_id=89209499]
 layout_mode = 1
@@ -88,7 +90,7 @@ horizontal_alignment = 1
 [node name="Buttons" type="VBoxContainer" parent="MainContent" unique_id=1946262118]
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 8
+size_flags_vertical = 4
 theme = ExtResource("2_7vrkn")
 theme_override_constants/separation = 21
 
