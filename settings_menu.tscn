@@ -1,15 +1,38 @@
 [gd_scene format=3 uid="uid://x71tbqws32x6"]
 
+[ext_resource type="Script" uid="uid://bhhymdb7hc0i4" path="res://settings_menu.gd" id="1_0cmel"]
 [ext_resource type="Theme" uid="uid://co0wy53scmq5p" path="res://settings_theme.tres" id="1_ufg0w"]
+[ext_resource type="StyleBox" uid="uid://ceur3wq4w3swx" path="res://settings_keybind_button.tres" id="3_mlw3h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b78yt"]
+bg_color = Color(0.15667456, 0.15667456, 0.15667456, 1)
+corner_radius_top_left = 45
+corner_radius_bottom_left = 45
+expand_margin_right = 50.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85llr"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cms5r"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+bg_color = Color(0.13, 0.13, 0.13, 0.39215687)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhdvr"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+bg_color = Color(0.18, 0.18, 0.18, 0.39215687)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qscc6"]
+bg_color = Color(0.28118682, 0.2811869, 0.28118676, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
 
 [node name="SettingsMenu" type="MarginContainer" unique_id=1429895398]
 anchors_preset = 15
@@ -21,24 +44,31 @@ theme_override_constants/margin_left = 50
 theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 50
+script = ExtResource("1_0cmel")
 
-[node name="Settings" type="VBoxContainer" parent="." unique_id=1404740109]
+[node name="Background" type="Panel" parent="." unique_id=730300053]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
+
+[node name="Settings" type="VBoxContainer" parent="Background" unique_id=1404740109]
+layout_mode = 0
+offset_right = 1180.0
+offset_bottom = 620.0
 theme = ExtResource("1_ufg0w")
 theme_override_constants/separation = 30
 
-[node name="Upper" type="HBoxContainer" parent="Settings" unique_id=585995651]
+[node name="Upper" type="HBoxContainer" parent="Background/Settings" unique_id=585995651]
 custom_minimum_size = Vector2(0, 91)
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="TitleBox" type="Panel" parent="Settings/Upper" unique_id=85007174]
+[node name="TitleBox" type="Panel" parent="Background/Settings/Upper" unique_id=85007174]
 custom_minimum_size = Vector2(0, 91)
 custom_maximum_size = Vector2(-1, 91)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Title" type="Label" parent="Settings/Upper/TitleBox" unique_id=1817883803]
+[node name="Title" type="Label" parent="Background/Settings/Upper/TitleBox" unique_id=1817883803]
 layout_mode = 0
 offset_left = 26.0
 offset_top = 1.0
@@ -47,21 +77,76 @@ offset_bottom = 84.0
 theme_override_font_sizes/font_size = 60
 text = "Settings"
 
-[node name="ExitBox" type="Panel" parent="Settings/Upper" unique_id=2046797515]
+[node name="ExitBox" type="Panel" parent="Background/Settings/Upper" unique_id=2046797515]
 custom_minimum_size = Vector2(91, 91)
 custom_maximum_size = Vector2(91, 91)
 layout_mode = 2
 
-[node name="ExitButton" type="Button" parent="Settings/Upper/ExitBox" unique_id=327575320]
+[node name="ExitButton" type="Button" parent="Background/Settings/Upper/ExitBox" unique_id=327575320]
 layout_mode = 0
 offset_right = 91.0
 offset_bottom = 91.0
+theme_override_colors/font_color = Color(0.9, 0.17099999, 0.17099999, 1)
+theme_override_colors/font_pressed_color = Color(0.9019608, 0.17254902, 0.17254902, 1)
+theme_override_colors/font_hover_color = Color(0.9019608, 0.17254902, 0.17254902, 1)
 theme_override_font_sizes/font_size = 60
 theme_override_styles/normal = SubResource("StyleBoxFlat_85llr")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_cms5r")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bhdvr")
 text = "X"
 
-[node name="Choices" type="Panel" parent="Settings" unique_id=1568097620]
+[node name="Choices" type="Panel" parent="Background/Settings" unique_id=1568097620]
 custom_minimum_size = Vector2(0, 499)
 layout_mode = 2
+
+[node name="ScrollGiver" type="ScrollContainer" parent="Background/Settings/Choices" unique_id=715112216]
+custom_minimum_size = Vector2(1145, 463)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Items" type="VBoxContainer" parent="Background/Settings/Choices/ScrollGiver" unique_id=441872365]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="KeybindSection" type="Label" parent="Background/Settings/Choices/ScrollGiver/Items" unique_id=20167757]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Keybinds"
+
+[node name="LeftKeybindBackground" type="Panel" parent="Background/Settings/Choices/ScrollGiver/Items" unique_id=447037153]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qscc6")
+
+[node name="LeftKeybind" type="HBoxContainer" parent="Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground" unique_id=589017819]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 0
+offset_left = 15.5
+offset_right = 1145.5
+offset_bottom = 60.0
+theme_override_constants/separation = 906
+
+[node name="Title" type="Label" parent="Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground/LeftKeybind" unique_id=1652209981]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Left"
+vertical_alignment = 1
+
+[node name="Keybinder" type="Button" parent="Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground/LeftKeybind" unique_id=1036425181]
+custom_minimum_size = Vector2(150, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = ExtResource("3_mlw3h")
+theme_override_styles/pressed = ExtResource("3_mlw3h")
+theme_override_styles/hover = ExtResource("3_mlw3h")
+text = "Kp Subtract"
