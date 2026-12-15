@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://btjxibp7fjpkd"]
+
+[ext_resource type="LabelSettings" uid="uid://dxak7q71lv57m" path="res://title.tres" id="1_06t4h"]
+[ext_resource type="Theme" uid="uid://cc2peaty0ntas" path="res://theme.tres" id="2_7vrkn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7vrkn"]
+font_size = 70
+font_color = Color(1, 1, 1, 0)
+outline_size = 4
+outline_color = Color(1, 1, 0, 1)
+shadow_size = 3
+shadow_color = Color(1, 1, 0, 0.20392157)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fu7sn"]
+font_size = 45
+font_color = Color(1, 1, 1, 0)
+outline_size = 3
+outline_color = Color(1, 1, 0, 1)
+shadow_size = 3
+shadow_color = Color(1, 1, 0, 0.19215687)
+
+[node name="MainMenu" type="Control" unique_id=2088078613]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=89209499]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.06, 0.06, 1)
+
+[node name="MainContent" type="VBoxContainer" parent="." unique_id=1579334935]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_behavior_recursive = 1
+alignment = 1
+
+[node name="Title" type="Control" parent="MainContent" unique_id=1004517669]
+custom_minimum_size = Vector2(0, 292)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Journey" type="Label" parent="MainContent/Title" unique_id=602278397]
+layout_mode = 0
+offset_left = -640.0
+offset_right = 640.0
+offset_bottom = 96.0
+size_flags_horizontal = 4
+text = "Journey"
+label_settings = SubResource("LabelSettings_7vrkn")
+horizontal_alignment = 1
+
+[node name="to the" type="Label" parent="MainContent/Title" unique_id=1890130413]
+layout_mode = 0
+offset_left = -640.0
+offset_top = 69.0
+offset_right = 640.0
+offset_bottom = 132.0
+size_flags_horizontal = 4
+text = "to the"
+label_settings = SubResource("LabelSettings_fu7sn")
+horizontal_alignment = 1
+
+[node name="Dark Moon" type="Label" parent="MainContent/Title" unique_id=1602149627]
+layout_mode = 0
+offset_left = -640.0
+offset_top = 93.0
+offset_right = 640.0
+offset_bottom = 227.0
+size_flags_horizontal = 4
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 26
+text = "Dark Moon"
+label_settings = ExtResource("1_06t4h")
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="MainContent" unique_id=1946262118]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme = ExtResource("2_7vrkn")
+theme_override_constants/separation = 21
+
+[node name="Start" type="Button" parent="MainContent/Buttons" unique_id=850907049]
+layout_mode = 2
+text = "Start"
+
+[node name="Settings" type="Button" parent="MainContent/Buttons" unique_id=1946580875]
+layout_mode = 2
+text = "Settings"
