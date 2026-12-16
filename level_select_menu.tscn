@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://bjoq13idtc0vv"]
+
+[ext_resource type="Script" uid="uid://6rfgma4yi4lj" path="res://level_select_menu.gd" id="1_mflmt"]
+[ext_resource type="PackedScene" uid="uid://dc24kslqwd215" path="res://menu_background.tscn" id="1_uon7l"]
+[ext_resource type="PackedScene" uid="uid://cjn4x8kl0aqt6" path="res://level_select_level.tscn" id="2_y7o05"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85llr"]
+content_margin_left = 26.0
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uon7l"]
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y7o05"]
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mflmt"]
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhdvr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cms5r"]
+corner_radius_top_left = 65
+corner_radius_top_right = 65
+corner_radius_bottom_right = 65
+corner_radius_bottom_left = 65
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b78yt"]
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[node name="LevelSelectMenu" type="Control" unique_id=533024460]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_mflmt")
+
+[node name="Background" parent="." unique_id=1391202911 instance=ExtResource("1_uon7l")]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Title" type="Label" parent="." unique_id=138774213]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 924.0
+offset_bottom = 141.0
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_85llr")
+text = "Level Select"
+vertical_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="." unique_id=1077405930]
+custom_minimum_size = Vector2(91, 91)
+custom_maximum_size = Vector2(-1, 91)
+layout_mode = 0
+offset_left = 954.0
+offset_top = 50.0
+offset_right = 1230.0
+offset_bottom = 141.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_uon7l")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y7o05")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mflmt")
+text = "Main Menu"
+
+[node name="Margin" type="Panel" parent="MainMenuButton" unique_id=1397263647]
+visible = false
+layout_mode = 0
+offset_left = -30.0
+offset_top = 27.0
+offset_bottom = 67.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bhdvr")
+
+[node name="LevelsBackground" type="Panel" parent="." unique_id=1479449685]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 180.0
+offset_right = 1230.0
+offset_bottom = 670.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cms5r")
+
+[node name="Scroll" type="ScrollContainer" parent="LevelsBackground" unique_id=773200684]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 1160.0
+offset_bottom = 470.0
+
+[node name="Levels" type="GridContainer" parent="LevelsBackground/Scroll" unique_id=2141038246]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Level" parent="LevelsBackground/Scroll/Levels" unique_id=590478572 instance=ExtResource("2_y7o05")]
+layout_mode = 2
+
+[node name="BottomMargin" type="Panel" parent="LevelsBackground" unique_id=103971723]
+visible = false
+layout_mode = 0
+offset_left = 22.0
+offset_top = 490.0
+offset_right = 72.0
+offset_bottom = 540.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")

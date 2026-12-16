@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dc24kslqwd215"]
+
+[ext_resource type="Script" uid="uid://gnvb3ck18pco" path="res://menu_background.gd" id="1_0nokl"]
+
+[node name="Main" type="Control" unique_id=1184866473]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Background" type="ColorRect" parent="." unique_id=1391202911]
+custom_minimum_size = Vector2(1280, 720)
+custom_maximum_size = Vector2(1280, 720)
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.05882353, 0.05882353, 0.05882353, 1)
+script = ExtResource("1_0nokl")

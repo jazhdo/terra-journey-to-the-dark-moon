@@ -1,10 +1,17 @@
 extends Node
 
+# Settings
 var _settings_file = ConfigFile.new()
-
 const _SETTINGS_PATH = "user://settings.cfg"
+
+# Screen
 const SCREEN_HEIGHT = 720
 const SCREEN_WIDTH = 1280
+
+# Levels
+const levels = {
+	#"Tutorial": preload("res://assets/level_icons/tutorial.png")
+}
 
 func _ready() -> void:
 	# Savefile

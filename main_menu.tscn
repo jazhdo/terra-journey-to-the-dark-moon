@@ -3,6 +3,7 @@
 [ext_resource type="LabelSettings" uid="uid://dxak7q71lv57m" path="res://title.tres" id="1_06t4h"]
 [ext_resource type="Script" uid="uid://byoy6jj8p37rn" path="res://main_menu.gd" id="1_fu7sn"]
 [ext_resource type="Theme" uid="uid://cc2peaty0ntas" path="res://theme.tres" id="2_7vrkn"]
+[ext_resource type="PackedScene" uid="uid://dc24kslqwd215" path="res://menu_background.tscn" id="2_jix8l"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7vrkn"]
 font_size = 70
@@ -29,14 +30,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fu7sn")
 
-[node name="Background" type="ColorRect" parent="." unique_id=89209499]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.06, 0.06, 0.06, 1)
+[node name="Background" parent="." unique_id=1652726147 instance=ExtResource("2_jix8l")]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
 
 [node name="MainContent" type="VBoxContainer" parent="." unique_id=1579334935]
 layout_mode = 1
