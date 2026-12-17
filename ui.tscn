@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://4cxamvjdixab"]
+
+[ext_resource type="Theme" uid="uid://bkdf0aajk6652" path="res://pause_menu_theme.tres" id="1_fyqef"]
+[ext_resource type="StyleBox" uid="uid://bvijqixnx17a4" path="res://pause_menu_toggle_pancake.tres" id="1_m6e0p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cms5r"]
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fnrgd"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85llr"]
+bg_color = Color(0.6, 0.6, 0.6, 0.49803922)
+
+[node name="UI" type="CanvasLayer" unique_id=869151164]
+
+[node name="LevelProgress" type="ProgressBar" parent="." unique_id=2071188736]
+offset_left = 250.0
+offset_top = 20.0
+offset_right = 869.0
+offset_bottom = 47.0
+theme_override_styles/background = SubResource("StyleBoxFlat_cms5r")
+step = 1.0
+show_percentage = false
+
+[node name="LevelProgressLabel" type="Label" parent="." unique_id=1248521734]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="MenuButton" type="Button" parent="." unique_id=360945184]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -60.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_fnrgd")
+
+[node name="Pancake" type="VBoxContainer" parent="MenuButton" unique_id=250322091]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 50.0
+theme_override_constants/separation = 8
+
+[node name="Line1" type="Panel" parent="MenuButton/Pancake" unique_id=1411455876]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_m6e0p")
+
+[node name="Line2" type="Panel" parent="MenuButton/Pancake" unique_id=45178231]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_m6e0p")
+
+[node name="Line3" type="Panel" parent="MenuButton/Pancake" unique_id=1250011756]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_m6e0p")
+
+[node name="MenuOptions" type="CenterContainer" parent="MenuButton" unique_id=16040218]
+visible = false
+layout_mode = 0
+offset_left = -1220.0
+offset_right = 60.0
+offset_bottom = 720.0
+theme = ExtResource("1_fyqef")
+
+[node name="PauseBackground" type="Panel" parent="MenuButton/MenuOptions" unique_id=1906034330]
+custom_minimum_size = Vector2(1280, 720)
+custom_maximum_size = Vector2(1280, 720)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_85llr")
+
+[node name="PauseMenu" type="VBoxContainer" parent="MenuButton/MenuOptions" unique_id=815577118]
+layout_mode = 2
+theme_override_constants/separation = 17
+
+[node name="PauseText" type="Label" parent="MenuButton/MenuOptions/PauseMenu" unique_id=1665100800]
+layout_mode = 2
+theme_override_font_sizes/font_size = 59
+text = "Game Paused"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuButton/MenuOptions/PauseMenu" unique_id=2006271421]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="ResumeLevel" type="Button" parent="MenuButton/MenuOptions/PauseMenu/VBoxContainer" unique_id=1252377697]
+custom_minimum_size = Vector2(400, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Resume Level"
+
+[node name="QuitLevel" type="Button" parent="MenuButton/MenuOptions/PauseMenu/VBoxContainer" unique_id=1821971810]
+custom_minimum_size = Vector2(400, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Quit Level"
+
+[node name="OpenSettings" type="Button" parent="MenuButton/MenuOptions/PauseMenu/VBoxContainer" unique_id=574877166]
+custom_minimum_size = Vector2(400, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Open Settings"
