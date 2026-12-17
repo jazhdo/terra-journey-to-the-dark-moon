@@ -9,8 +9,9 @@ const SCREEN_HEIGHT = 720
 const SCREEN_WIDTH = 1280
 
 # Levels
-const levels = {
-	#"Tutorial": preload("res://assets/level_icons/tutorial.png")
+const levels: Dictionary[String, Texture2D] = {
+	"Tutorial": preload("res://assets/spaceship_off.svg"),
+	"Lift Off": preload("res://assets/spaceship_on.svg")
 }
 
 func _ready() -> void:

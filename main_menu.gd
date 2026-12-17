@@ -1,9 +1,15 @@
 extends Control
 
 @onready var settings_menu: PackedScene = preload("res://settings_menu.tscn")
+@onready var level_select_menu: PackedScene = preload("res://level_select_menu.tscn")
 
 func _ready() -> void:
 	$MainContent/Buttons/Settings.pressed.connect(_open_settings)
+	$MainContent/Buttons/Start.pressed.connect(_open_level_select_menu)
+
+func _open_level_select_menu() -> void:
+	get_tree().change_scene_to_packed(level_select_menu)
+	# TODO: Change to a animation of sorts (probably just a fade)
 
 func _open_settings() -> void:
 	# Add to the scene tree

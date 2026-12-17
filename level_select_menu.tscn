@@ -112,8 +112,12 @@ custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_constants/h_separation = 42
+theme_override_constants/v_separation = 42
+columns = 6
 
 [node name="Level" parent="LevelsBackground/Scroll/Levels" unique_id=590478572 instance=ExtResource("2_y7o05")]
+visible = false
 layout_mode = 2
 
 [node name="BottomMargin" type="Panel" parent="LevelsBackground" unique_id=103971723]

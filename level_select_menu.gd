@@ -1,10 +1,8 @@
 extends Control
 
-
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	$MainMenuButton.pressed.connect(func(): get_tree().change_scene_to_packed(load("res://main_menu.tscn")))
+	
+	for level in Global.levels:
+		var level_button = LevelSelectLevel.create(level, Global.levels[level])
+		$LevelsBackground/Scroll/Levels.add_child(level_button)

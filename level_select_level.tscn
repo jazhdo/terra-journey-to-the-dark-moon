@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cjn4x8kl0aqt6"]
 
 [ext_resource type="Script" uid="uid://qjfxwfug8n6v" path="res://level_select_level.gd" id="1_ea37m"]
+[ext_resource type="Texture2D" uid="uid://box1dj4hm6506" path="res://assets/spaceship_off.svg" id="2_0aow1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qscc6"]
 bg_color = Color(0.3534376, 0.3534376, 0.3534375, 1)
@@ -11,7 +12,7 @@ corner_radius_bottom_left = 45
 corner_detail = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ug0b"]
-bg_color = Color(0.5370113, 0.5370113, 0.5370113, 0.49803922)
+bg_color = Color(0.54, 0.54, 0.54, 0.49803922)
 
 [node name="Level" type="Panel" unique_id=590478572]
 clip_children = 2
@@ -21,6 +22,17 @@ offset_right = 150.0
 offset_bottom = 150.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_qscc6")
 script = ExtResource("1_ea37m")
+
+[node name="Image" type="TextureRect" parent="." unique_id=1528708790]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_0aow1")
+expand_mode = 2
+flip_v = true
 
 [node name="Name" type="Label" parent="." unique_id=1151724595]
 layout_mode = 0
@@ -32,11 +44,3 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_4ug0b")
 text = "Tutorial"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="Image" type="TextureRect" parent="." unique_id=1528708790]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
