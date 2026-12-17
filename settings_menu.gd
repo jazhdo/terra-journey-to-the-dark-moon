@@ -1,14 +1,18 @@
-extends MarginContainer
+class_name SettingsMenu extends Menu
 
-@onready var items_container: VBoxContainer = $Background/Settings/Choices/ScrollGiver/Items
+# Nodes
+@onready var items_container: VBoxContainer = $Margins/Background/Settings/Choices/ScrollGiver/Items
+@onready var exit_button: Button = $Margins/Background/Settings/Upper/ExitBox/ExitButton
+@onready var left_keybinder: Button = $Margins/Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground/LeftKeybind/Keybinder
+
+# Keybind data
 var keybind_listening: bool
 var keybind_listening_bind: String
 var keybind_listening_button: Button
 
 func _ready() -> void:
-	$Background/Settings/Upper/ExitBox/ExitButton.pressed.connect(_remove)
+	exit_button.pressed.connect(_remove)
 	
-	var left_keybinder: Button = $Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground/LeftKeybind/Keybinder
 	left_keybinder.pressed.connect(func():
 		keybind_listening = true
 		keybind_listening_bind = "left"
@@ -28,7 +32,6 @@ func _input(event: InputEvent) -> void:
 		keybind_listening_button.text = OS.get_keycode_string(specific_event.physical_keycode)
 		keybind_listening = false
 		get_viewport().set_input_as_handled()
-		
 
 func _remove() -> void:
 	var tween: Tween = create_tween()

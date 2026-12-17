@@ -34,7 +34,17 @@ corner_radius_top_right = 45
 corner_radius_bottom_right = 45
 corner_radius_bottom_left = 45
 
-[node name="SettingsMenu" type="MarginContainer" unique_id=1429895398]
+[node name="SettingsMenu" type="Control" unique_id=1284924314]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0cmel")
+
+[node name="Margins" type="MarginContainer" parent="." unique_id=1429895398]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -44,31 +54,30 @@ theme_override_constants/margin_left = 50
 theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 50
-script = ExtResource("1_0cmel")
 
-[node name="Background" type="Panel" parent="." unique_id=730300053]
+[node name="Background" type="Panel" parent="Margins" unique_id=730300053]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
 
-[node name="Settings" type="VBoxContainer" parent="Background" unique_id=1404740109]
+[node name="Settings" type="VBoxContainer" parent="Margins/Background" unique_id=1404740109]
 layout_mode = 0
 offset_right = 1180.0
 offset_bottom = 620.0
 theme = ExtResource("1_ufg0w")
 theme_override_constants/separation = 30
 
-[node name="Upper" type="HBoxContainer" parent="Background/Settings" unique_id=585995651]
+[node name="Upper" type="HBoxContainer" parent="Margins/Background/Settings" unique_id=585995651]
 custom_minimum_size = Vector2(0, 91)
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="TitleBox" type="Panel" parent="Background/Settings/Upper" unique_id=85007174]
+[node name="TitleBox" type="Panel" parent="Margins/Background/Settings/Upper" unique_id=85007174]
 custom_minimum_size = Vector2(0, 91)
 custom_maximum_size = Vector2(-1, 91)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Title" type="Label" parent="Background/Settings/Upper/TitleBox" unique_id=1817883803]
+[node name="Title" type="Label" parent="Margins/Background/Settings/Upper/TitleBox" unique_id=1817883803]
 layout_mode = 0
 offset_left = 26.0
 offset_top = 1.0
@@ -77,12 +86,12 @@ offset_bottom = 84.0
 theme_override_font_sizes/font_size = 60
 text = "Settings"
 
-[node name="ExitBox" type="Panel" parent="Background/Settings/Upper" unique_id=2046797515]
+[node name="ExitBox" type="Panel" parent="Margins/Background/Settings/Upper" unique_id=2046797515]
 custom_minimum_size = Vector2(91, 91)
 custom_maximum_size = Vector2(91, 91)
 layout_mode = 2
 
-[node name="ExitButton" type="Button" parent="Background/Settings/Upper/ExitBox" unique_id=327575320]
+[node name="ExitButton" type="Button" parent="Margins/Background/Settings/Upper/ExitBox" unique_id=327575320]
 layout_mode = 0
 offset_right = 91.0
 offset_bottom = 91.0
@@ -95,11 +104,11 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_cms5r")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bhdvr")
 text = "X"
 
-[node name="Choices" type="Panel" parent="Background/Settings" unique_id=1568097620]
+[node name="Choices" type="Panel" parent="Margins/Background/Settings" unique_id=1568097620]
 custom_minimum_size = Vector2(0, 499)
 layout_mode = 2
 
-[node name="ScrollGiver" type="ScrollContainer" parent="Background/Settings/Choices" unique_id=715112216]
+[node name="ScrollGiver" type="ScrollContainer" parent="Margins/Background/Settings/Choices" unique_id=715112216]
 custom_minimum_size = Vector2(1145, 463)
 layout_mode = 1
 anchors_preset = 8
@@ -111,22 +120,22 @@ grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 0
 
-[node name="Items" type="VBoxContainer" parent="Background/Settings/Choices/ScrollGiver" unique_id=441872365]
+[node name="Items" type="VBoxContainer" parent="Margins/Background/Settings/Choices/ScrollGiver" unique_id=441872365]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="KeybindSection" type="Label" parent="Background/Settings/Choices/ScrollGiver/Items" unique_id=20167757]
+[node name="KeybindSection" type="Label" parent="Margins/Background/Settings/Choices/ScrollGiver/Items" unique_id=20167757]
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
 text = "Keybinds"
 
-[node name="LeftKeybindBackground" type="Panel" parent="Background/Settings/Choices/ScrollGiver/Items" unique_id=447037153]
+[node name="LeftKeybindBackground" type="Panel" parent="Margins/Background/Settings/Choices/ScrollGiver/Items" unique_id=447037153]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qscc6")
 
-[node name="LeftKeybind" type="HBoxContainer" parent="Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground" unique_id=589017819]
+[node name="LeftKeybind" type="HBoxContainer" parent="Margins/Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground" unique_id=589017819]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 0
 offset_left = 15.5
@@ -134,13 +143,13 @@ offset_right = 1145.5
 offset_bottom = 60.0
 theme_override_constants/separation = 906
 
-[node name="Title" type="Label" parent="Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground/LeftKeybind" unique_id=1652209981]
+[node name="Title" type="Label" parent="Margins/Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground/LeftKeybind" unique_id=1652209981]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Left"
 vertical_alignment = 1
 
-[node name="Keybinder" type="Button" parent="Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground/LeftKeybind" unique_id=1036425181]
+[node name="Keybinder" type="Button" parent="Margins/Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground/LeftKeybind" unique_id=1036425181]
 custom_minimum_size = Vector2(150, 50)
 custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
