@@ -37,6 +37,12 @@ func _ready() -> void:
 	
 	# Settings
 	_settings_file.load(_SETTINGS_PATH)
+	
+	# Keybinds
+	for keybind in _settings_file.get_section_keys("keybinds"):
+		var bind: InputEventKey = get_setting("keybinds", keybind, InputMap.action_get_events(keybind).front())
+		InputMap.action_erase_events(keybind)
+		InputMap.action_add_event(keybind, bind)
 
 ## Gets a setting
 func get_setting(section: String, key: String, default: Variant) -> Variant:

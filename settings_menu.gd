@@ -1,9 +1,8 @@
 class_name SettingsMenu extends Menu
 
 # Nodes
-@onready var items_container: VBoxContainer = $Margins/Background/Settings/Choices/ScrollGiver/Items
 @onready var exit_button: Button = $Margins/Background/Settings/Upper/ExitBox/ExitButton
-@onready var left_keybinder: Button = $Margins/Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground/LeftKeybind/Keybinder
+@onready var keybinds: VBoxContainer = $Margins/Background/Settings/Choices/MarginGiver/ScrollGiver/Keybinds
 
 # Keybind data
 var keybind_listening: bool
@@ -13,17 +12,20 @@ var keybind_listening_button: Button
 func _ready() -> void:
 	exit_button.pressed.connect(_remove)
 	
-	left_keybinder.pressed.connect(func():
-		keybind_listening = true
-		keybind_listening_bind = "left"
-		keybind_listening_button = left_keybinder
-	)
+	for child: SettingsMenuKeybind in keybinds.get_children():
+		child.get_keybinder().pressed.connect(func():
+			keybind_listening = true
+			keybind_listening_bind = child.get_bind()
+			keybind_listening_button = child.get_keybinder()
+		)
+		child.get_keybinder().text = OS.get_keycode_string((InputMap.action_get_events(child.get_bind())[0] as InputEventKey).physical_keycode)
 
 func _replace_action(action: String, key: Key) -> void:
 	InputMap.action_erase_events(action)
 	var input: InputEvent = InputEventKey.new()
 	input.physical_keycode = key
-	InputMap.action_add_event("left", input)
+	InputMap.action_add_event(action, input)
+	Global.save_setting("keybinds", action, input)
 
 func _input(event: InputEvent) -> void:
 	if keybind_listening and event is InputEventKey:

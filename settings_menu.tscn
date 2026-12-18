@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bhhymdb7hc0i4" path="res://settings_menu.gd" id="1_0cmel"]
 [ext_resource type="Theme" uid="uid://co0wy53scmq5p" path="res://settings_theme.tres" id="1_ufg0w"]
-[ext_resource type="StyleBox" uid="uid://ceur3wq4w3swx" path="res://settings_keybind_button.tres" id="3_mlw3h"]
+[ext_resource type="PackedScene" uid="uid://bas1ijdtqmtyc" path="res://settings_menu_keybind.tscn" id="3_mlw3h"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b78yt"]
 bg_color = Color(0.15667456, 0.15667456, 0.15667456, 1)
@@ -27,12 +27,11 @@ corner_radius_top_right = 45
 corner_radius_bottom_right = 45
 corner_radius_bottom_left = 45
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qscc6"]
-bg_color = Color(0.28118682, 0.2811869, 0.28118676, 1)
-corner_radius_top_left = 45
-corner_radius_top_right = 45
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ug0b"]
+bg_color = Color(0.23137255, 0.23137255, 0.23137255, 1)
 corner_radius_bottom_right = 45
 corner_radius_bottom_left = 45
+corner_detail = 20
 
 [node name="SettingsMenu" type="Control" unique_id=1284924314]
 layout_mode = 3
@@ -104,58 +103,39 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_cms5r")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bhdvr")
 text = "X"
 
-[node name="Choices" type="Panel" parent="Margins/Background/Settings" unique_id=1568097620]
+[node name="Choices" type="TabContainer" parent="Margins/Background/Settings" unique_id=1530085184]
 custom_minimum_size = Vector2(0, 499)
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/panel = SubResource("StyleBoxFlat_4ug0b")
+current_tab = 0
+tab_0/title = "Keybinds"
 
-[node name="ScrollGiver" type="ScrollContainer" parent="Margins/Background/Settings/Choices" unique_id=715112216]
-custom_minimum_size = Vector2(1145, 463)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
+[node name="MarginGiver" type="MarginContainer" parent="Margins/Background/Settings/Choices" unique_id=318528590]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+metadata/_tab_index = 0
+metadata/_tab_name = "Keybinds"
+
+[node name="ScrollGiver" type="ScrollContainer" parent="Margins/Background/Settings/Choices/MarginGiver" unique_id=715112216]
+clip_contents = false
+layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="Items" type="VBoxContainer" parent="Margins/Background/Settings/Choices/ScrollGiver" unique_id=441872365]
+[node name="Keybinds" type="VBoxContainer" parent="Margins/Background/Settings/Choices/MarginGiver/ScrollGiver" unique_id=441872365]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="KeybindSection" type="Label" parent="Margins/Background/Settings/Choices/ScrollGiver/Items" unique_id=20167757]
+[node name="Left" parent="Margins/Background/Settings/Choices/MarginGiver/ScrollGiver/Keybinds" unique_id=2043477761 instance=ExtResource("3_mlw3h")]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "Keybinds"
+bind = "left"
+title = "Left"
 
-[node name="LeftKeybindBackground" type="Panel" parent="Margins/Background/Settings/Choices/ScrollGiver/Items" unique_id=447037153]
-custom_minimum_size = Vector2(0, 60)
+[node name="LeftKeybindBackground" parent="Margins/Background/Settings/Choices/MarginGiver/ScrollGiver/Keybinds" unique_id=923792574 instance=ExtResource("3_mlw3h")]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_qscc6")
-
-[node name="LeftKeybind" type="HBoxContainer" parent="Margins/Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground" unique_id=589017819]
-custom_minimum_size = Vector2(0, 60)
-layout_mode = 0
-offset_left = 15.5
-offset_right = 1145.5
-offset_bottom = 60.0
-theme_override_constants/separation = 906
-
-[node name="Title" type="Label" parent="Margins/Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground/LeftKeybind" unique_id=1652209981]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Left"
-vertical_alignment = 1
-
-[node name="Keybinder" type="Button" parent="Margins/Background/Settings/Choices/ScrollGiver/Items/LeftKeybindBackground/LeftKeybind" unique_id=1036425181]
-custom_minimum_size = Vector2(150, 50)
-custom_maximum_size = Vector2(-1, 50)
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_font_sizes/font_size = 21
-theme_override_styles/normal = ExtResource("3_mlw3h")
-theme_override_styles/pressed = ExtResource("3_mlw3h")
-theme_override_styles/hover = ExtResource("3_mlw3h")
-text = "Kp Subtract"
+bind = "right"
+title = "Right"
