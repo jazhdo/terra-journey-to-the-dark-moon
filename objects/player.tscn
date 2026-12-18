@@ -1,9 +1,18 @@
 [gd_scene format=3 uid="uid://du8imow1ja3ip"]
 
 [ext_resource type="Texture2D" uid="uid://brk18xvake7wm" path="res://assets/spaceship_on.svg" id="1_eqqp1"]
+[ext_resource type="Script" uid="uid://cjapoekc1owte" path="res://objects/player.gd" id="1_uxov2"]
+[ext_resource type="PackedScene" uid="uid://4cxamvjdixab" path="res://ui.tscn" id="2_ykyjo"]
 
 [node name="Player" type="Node2D" unique_id=2037975965]
+script = ExtResource("1_uxov2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1099809330]
 scale = Vector2(0.015625, 0.015625)
 texture = ExtResource("1_eqqp1")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=636795123]
+visible = false
+
+[node name="UI" parent="Camera2D" unique_id=869151164 instance=ExtResource("2_ykyjo")]
+visible = false

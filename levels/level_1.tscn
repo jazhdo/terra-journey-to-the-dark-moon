@@ -2,12 +2,9 @@
 
 [ext_resource type="Script" uid="uid://diw3tg7qkbeud" path="res://levels/level_1.gd" id="1_jirdo"]
 [ext_resource type="PackedScene" uid="uid://du8imow1ja3ip" path="res://objects/player.tscn" id="1_vn7o3"]
-[ext_resource type="PackedScene" uid="uid://4cxamvjdixab" path="res://ui.tscn" id="3_bt44k"]
 
 [node name="Level1" type="Node2D" unique_id=261340887]
 script = ExtResource("1_jirdo")
 
 [node name="Player" parent="." unique_id=2037975965 instance=ExtResource("1_vn7o3")]
 position = Vector2(629, 408)
-
-[node name="UI" parent="." unique_id=869151164 instance=ExtResource("3_bt44k")]

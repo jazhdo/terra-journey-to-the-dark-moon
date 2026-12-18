@@ -53,7 +53,7 @@ func save_setting(section: String, key: String, value: Variant) -> void:
 	_settings_file.set_value(section, key, value)
 	_settings_file.save(_SETTINGS_PATH)
 
-## Returns the current level obj or null
+## Returns the current level int or null
 func get_current_level() -> Variant:
 	return _current_level
 
@@ -68,6 +68,7 @@ func get_menu_scene(scene_id: int) -> PackedScene:
 ## Enters a level
 func enter_level(level_id: int) -> void:
 	get_tree().change_scene_to_packed(level_scenes[level_id])
+	_current_level = level_id
 
 ## Enters a menu (Levels selection or main) and returns whether or not the change was successful
 func enter_menu(to_id: Menus) -> bool:
