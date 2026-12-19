@@ -10,6 +10,7 @@ corner_radius_top_left = 45
 corner_radius_top_right = 45
 corner_radius_bottom_right = 45
 corner_radius_bottom_left = 45
+corner_detail = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m6e0p"]
 bg_color = Color(0.08160001, 0.51, 0.1887, 1)
@@ -17,15 +18,50 @@ corner_radius_top_left = 45
 corner_radius_top_right = 45
 corner_radius_bottom_right = 45
 corner_radius_bottom_left = 45
+corner_detail = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fnrgd"]
+bg_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uxov2"]
+bg_color = Color(0.4, 0.4, 0.4, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nmc1l"]
+bg_color = Color(0.44, 0.44, 0.44, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85llr"]
 bg_color = Color(0.6, 0.6, 0.6, 0.49803922)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhdvr"]
+bg_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b78yt"]
+bg_color = Color(0.89, 0.35599998, 0.48059985, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+corner_detail = 20
 
 [node name="UI" type="CanvasLayer" unique_id=869151164]
 script = ExtResource("1_27fn8")
@@ -64,6 +100,8 @@ offset_left = -60.0
 offset_bottom = 60.0
 grow_horizontal = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_fnrgd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uxov2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nmc1l")
 
 [node name="Pancake" type="VBoxContainer" parent="TopUI/MenuButton" unique_id=250322091]
 layout_mode = 0
@@ -135,3 +173,28 @@ custom_minimum_size = Vector2(400, 62)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Open Settings"
+
+[node name="LeftUI" type="Control" parent="." unique_id=1342877701]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthBar" type="ProgressBar" parent="LeftUI" unique_id=845826259]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 110.0
+offset_right = 50.0
+offset_bottom = 610.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bhdvr")
+theme_override_styles/fill = SubResource("StyleBoxFlat_b78yt")
+max_value = 1.0
+step = 0.001
+fill_mode = 3
+show_percentage = false
+
+[node name="HealthBarLabel" type="Label" parent="LeftUI" unique_id=1545974664]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Health"

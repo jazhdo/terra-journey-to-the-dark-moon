@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<svg width="640" height="480" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+ <!-- Created with SVG-edit - https://github.com/SVG-Edit/svgedit-->
+ <defs>
+  <linearGradient id="svg_36" x2="0" y1="1" spreadMethod="pad" x1="0" y2="0.43" fx="0" fy="0">
+   <stop id="jq_stop_886" stop-color="#ffff00" stop-opacity="0.99" offset="0"/>
+   <stop id="jq_stop_4763" stop-color="#ff7f00" stop-opacity="1" offset="1"/>
+   <stop id="jq_stop_8888" stop-color="#ff7f00" stop-opacity="0.99" offset="1"/>
+  </linearGradient>
+  <linearGradient id="svg_37" x2="0.03" y1="0" fx="0.23" fy="0.95" y2="0.64" x1="0">
+   <stop id="jq_stop_8345" stop-color="#ff0000" offset="0"/>
+   <stop id="jq_stop_3059" stop-color="#ff7f00" stop-opacity="1" offset="1"/>
+  </linearGradient>
+ </defs>
+ <g class="layer">
+  <title>Layer 1</title>
+  <ellipse fill="#ffff00" stroke="#6b645e" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="300.5" cy="388.5" rx="42" ry="84" id="svg_38"/>
+  <rect fill="#ff7f00" stroke="#6b645e" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" x="258.5" y="101.5" width="84" height="168" id="svg_27"/>
+  <rect fill="url(#svg_37)" stroke="#6b645e" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" x="258.5" y="57.5" width="84" height="223" id="svg_26"/>
+  <ellipse fill="#3d1d00" stroke="#6b645e" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="300.5" cy="58.5" rx="42" ry="42" id="svg_25"/>
+  <rect fill="url(#svg_36)" stroke="#6b645e" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" x="258.5" y="189.5" width="84" height="199" id="svg_32"/>
+ </g>
+</svg>

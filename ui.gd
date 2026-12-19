@@ -12,18 +12,31 @@ extends CanvasLayer
 @onready var level_progress: ProgressBar = $TopUI/LevelProgressCentering/LevelProgress
 @onready var level_progress_label: Label = $TopUI/LevelProgressCentering/LevelProgressLabel
 
+@onready var health_bar: ProgressBar = $LeftUI/HealthBar
+@onready var health_bar_label: Label = $LeftUI/HealthBarLabel
+
 @onready var level: Level = get_tree().current_scene
+@onready var player: Player = get_parent().get_parent()
 
 func _ready() -> void:
 	# Pause menu buttons
-	menu_button.pressed.connect(func(): menu_options.visible = true)
-	resume_level.pressed.connect(func(): menu_options.visible = false)
+	menu_button.pressed.connect(func(): 
+		menu_options.visible = true
+		level.pause()
+	)
+	resume_level.pressed.connect(func():
+		menu_options.visible = false
+		level.unpause()
+	)
 	quit_level.pressed.connect(func(): Global.enter_menu(Global.Menus.LevelSelectMenu))
 	open_settings.pressed.connect(func(): Global.enter_menu(Global.Menus.SettingsMenu))
 	
 	# Progress bar
 	level_progress.value = 0.0
 	level_progress_label.text = "Level Completion: " + float2percent(0.0)
+	
+	health_bar.value = player.health
+	player.on_hurt.connect(func(): health_bar.value = player.health)
 
 func float2percent(i: float) -> String:
 	return "%0.f%%" % (100 * i)

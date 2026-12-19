@@ -5,10 +5,13 @@ const star_density: int = 1
 
 const star_scene: PackedScene = preload("res://objects/star.tscn")
 
+@onready var level: Level = get_tree().current_scene
+
+var stars: Array[AnimatedSprite2D] = []
+
 func _ready() -> void:
 	var x_sections: int = ceilf(size.x / 200.0) as int
 	var y_sections: int = ceilf(size.y / 200.0) as int
-	print("x", x_sections, "y", y_sections)
 	
 	for x in x_sections:
 		var x_coord_min = (200 * x)
@@ -18,4 +21,17 @@ func _ready() -> void:
 				var star: AnimatedSprite2D = star_scene.instantiate()
 				star.position = Vector2(randi_range(x_coord_min, x_coord_min + 200), randi_range(y_coord_min, y_coord_min + 200))
 				add_child(star)
-				get_tree().create_timer(randf_range(0.0, 4.0)).timeout.connect(func(): star.play("default"))
+				star.frame = randi_range(0, 3)
+				star.play("default")
+				stars.push_back(star)
+	
+	level.on_pause.connect(func():
+		for star in stars:
+			star.pause()
+		print("PAUSE")
+	)
+	level.on_unpause.connect(func():
+		for star in stars:
+			star.play("default")
+		print("UNPAUSE")
+	)

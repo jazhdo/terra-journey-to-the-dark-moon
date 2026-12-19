@@ -49,6 +49,13 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0cmel")
 
+[node name="Background" type="ColorRect" parent="." unique_id=724200715]
+layout_mode = 0
+offset_left = -1280.0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.003921569)
+
 [node name="Margins" type="MarginContainer" parent="." unique_id=1429895398]
 layout_mode = 1
 anchors_preset = 15

@@ -5,8 +5,14 @@
 
 @onready var player: Player = find_child("Player")
 
+signal on_pause
+signal on_unpause
+var paused = false
+
 # (Un)Pause
 func pause() -> void:
-	get_tree().paused = true
+	on_pause.emit()
+	paused = true
 func unpause() -> void:
-	get_tree().paused = false
+	on_unpause.emit()
+	paused = false
