@@ -15,6 +15,12 @@ extends CanvasLayer
 @onready var health_bar: ProgressBar = $LeftUI/HealthBar
 @onready var health_bar_label: Label = $LeftUI/HealthBarLabel
 
+@onready var death_overlay: ColorRect = $DeathOverlay
+@onready var death_message: Label = $DeathOverlay/CenterContainer/CenteredStuff/Result
+@onready var death_option_restart: Button = $DeathOverlay/CenterContainer/CenteredStuff/Options/RestartLevel
+@onready var death_option_level: Button = $DeathOverlay/CenterContainer/CenteredStuff/Options/BackToLevelSelect
+@onready var death_option_menu: Button = $DeathOverlay/CenterContainer/CenteredStuff/Options/BackToMainMenu
+
 @onready var level: Level = get_tree().current_scene
 @onready var player: Player = get_parent().get_parent()
 
@@ -45,3 +51,11 @@ func _physics_process(_delta: float) -> void:
 	var level_completion: float = clampf(-(level.player.global_position.y - Global.SCREEN_HEIGHT) / (level.get_length() + Global.SCREEN_HEIGHT), 0.0, 1.0)
 	level_progress.value = level_completion
 	level_progress_label.text = "Level Completion: " + float2percent(level_completion)
+
+func show_death_screen(message: String) -> void:
+	level.pause()
+	death_message.text = message
+	death_option_restart.pressed.connect(func(): Global.enter_level(Global.get_current_level()))
+	death_option_level.pressed.connect(func(): Global.enter_menu(Global.Menus.LevelSelectMenu))
+	death_option_menu.pressed.connect(func(): Global.enter_menu(Global.Menus.MainMenu))
+	death_overlay.visible = true

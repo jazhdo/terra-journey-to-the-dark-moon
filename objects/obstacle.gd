@@ -2,9 +2,14 @@ class_name Obstacle extends Area2D
 
 @export var spinning: bool = false
 @export var track_player: bool = false
+
+@export_group("Projectiles")
 @export var attack_player: bool = false
 @export var projectile: PackedScene
-@export var ticks_per_projectile: int = 10
+@export var ticks_per_projectile: int = 1
+@export var tracking_projectile: bool = false
+@export_group("")
+
 @export var follow_player: bool = false
 @export var speed: int = 0
 @export var starting_health: int = 100
@@ -25,8 +30,10 @@ func _physics_process(_delta: float) -> void:
 	if attack_player and projectile:
 		if projectile_tick == ticks_per_projectile:
 			var sprite: Projectile = projectile.instantiate()
-			sprite.set_direction(global_position.angle_to_point(player.global_position))
-			sprite.global_position = global_position
+			if tracking_projectile:
+				sprite.set_tracking(player)
+			else:
+				sprite.set_direction(global_position.angle_to_point(player.global_position))
 			sprite.set_source(self)
 			get_parent().add_child(sprite)
 			projectile_tick = 0

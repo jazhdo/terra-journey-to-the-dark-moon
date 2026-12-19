@@ -13,6 +13,7 @@ config_version=5
 config/name="Journey to the Dark Moon"
 run/main_scene="uid://btjxibp7fjpkd"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/stretch_mode=4
 config/icon="res://icon.svg"
 
 [autoload]

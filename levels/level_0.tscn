@@ -6,13 +6,14 @@
 [ext_resource type="PackedScene" uid="uid://c13fhrqoetdom" path="res://objects/space_rock.tscn" id="2_823pn"]
 [ext_resource type="PackedScene" uid="uid://dbp2doy4y3ky3" path="res://objects/ufo.tscn" id="3_iss0w"]
 [ext_resource type="PackedScene" uid="uid://ibrjlvecqldo" path="res://objects/comet.tscn" id="6_7d3si"]
+[ext_resource type="PackedScene" uid="uid://bqsy7itv284b3" path="res://objects/goal.tscn" id="7_jum3j"]
 
 [node name="Level0" type="Node2D" unique_id=1166443558]
 script = ExtResource("1_foxie")
 
 [node name="StarryNight" parent="." unique_id=985637357 instance=ExtResource("1_yi3jx")]
 custom_minimum_size = Vector2(100, 100)
-offset_top = -8000.0
+offset_top = -8720.0
 offset_right = 1280.0
 offset_bottom = 720.0
 
@@ -25,6 +26,8 @@ position = Vector2(228, 245)
 track_player = true
 attack_player = true
 projectile = ExtResource("6_7d3si")
+ticks_per_projectile = 20
+tracking_projectile = true
 speed = 5
 
 [node name="SpaceRock2" parent="." unique_id=550344586 instance=ExtResource("2_823pn")]
@@ -38,3 +41,8 @@ spinning = true
 position = Vector2(1124, 367)
 attack_player = true
 projectile = ExtResource("6_7d3si")
+
+[node name="Goal" parent="." unique_id=329173160 instance=ExtResource("7_jum3j")]
+offset_top = -8720.0
+offset_right = 1280.0
+offset_bottom = -8000.0

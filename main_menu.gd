@@ -1,9 +1,10 @@
 class_name MainMenu extends Menu
 
-func _ready() -> void:
-	$MainContent/Buttons/Settings.pressed.connect(func(): Global.enter_menu(Global.Menus.SettingsMenu))
-	$MainContent/Buttons/Start.pressed.connect(_open_level_select_menu)
+@onready var settings_button: Button = $MainContent/Buttons/Settings
+@onready var start_button: Button = $MainContent/Buttons/Start
+@onready var quit_button: Button = $MainContent/Buttons/Quit
 
-func _open_level_select_menu() -> void:
-	Global.enter_menu(Global.Menus.LevelSelectMenu)
-	# TODO: Change to a animation of sorts (probably just a fade)
+func _ready() -> void:
+	settings_button.pressed.connect(func(): Global.enter_menu(Global.Menus.SettingsMenu))
+	start_button.pressed.connect(func(): Global.enter_menu(Global.Menus.LevelSelectMenu))
+	quit_button.pressed.connect(get_tree().quit)

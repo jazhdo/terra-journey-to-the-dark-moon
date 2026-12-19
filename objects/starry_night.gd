@@ -26,6 +26,7 @@ func _ready() -> void:
 				stars.push_back(star)
 	
 	level.on_pause.connect(func():
+		if level.player.won: return
 		for star in stars:
 			star.pause()
 		print("PAUSE")

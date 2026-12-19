@@ -5,6 +5,8 @@ const speed: int = 10
 var health: float = 1
 signal on_hurt
 
+var won: bool = false
+
 @onready var level: Level = get_tree().current_scene
 
 func _ready() -> void:
@@ -14,17 +16,19 @@ func _ready() -> void:
 	area_entered.connect(func(body: Node2D):
 		if body is Obstacle:
 			level.pause()
-			# TODO: death screen/win screen
+			$Camera2D/UI.show_death_screen("You Crashed")
 		if body is Projectile:
 			hurt()
+		if body is GoalBox:
+			won = true
+			level.pause()
 	)
 
 func hurt() -> void:
 	health -= 0.01
 	on_hurt.emit()
 	if is_equal_approx(health, 0.0) or health < 0.0:
-		pass
-		# TODO: Show death screen
+		$Camera2D/UI.show_death_screen("You Died")
 
 func _physics_process(_delta: float) -> void:
 	if level.paused: return
@@ -35,4 +39,4 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_pressed("right") and roundf(global_position.x) < Global.SCREEN_WIDTH - max(speed, roundf(half_size)):
 		global_position.x += speed
 	
-	#global_position.y -= 10
+	global_position.y -= 10

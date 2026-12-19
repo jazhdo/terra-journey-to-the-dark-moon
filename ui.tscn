@@ -63,6 +63,38 @@ corner_radius_bottom_right = 45
 corner_radius_bottom_left = 45
 corner_detail = 20
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_27fn8"]
+bg_color = Color(0.55, 0.55, 0.55, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nltto"]
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ibotj"]
+bg_color = Color(0.51, 0.51, 0.51, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+corner_detail = 20
+
+[sub_resource type="Theme" id="Theme_85llr"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 25
+Button/styles/hover = SubResource("StyleBoxFlat_27fn8")
+Button/styles/normal = SubResource("StyleBoxFlat_nltto")
+Button/styles/pressed = SubResource("StyleBoxFlat_ibotj")
+
 [node name="UI" type="CanvasLayer" unique_id=869151164]
 script = ExtResource("1_27fn8")
 
@@ -195,6 +227,55 @@ show_percentage = false
 
 [node name="HealthBarLabel" type="Label" parent="LeftUI" unique_id=1545974664]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_top = 87.0
+offset_right = 60.0
+offset_bottom = 110.0
 text = "Health"
+horizontal_alignment = 1
+
+[node name="DeathOverlay" type="ColorRect" parent="." unique_id=1209787913]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.8, 0.27199998, 0.27199998, 0.5019608)
+
+[node name="CenterContainer" type="CenterContainer" parent="DeathOverlay" unique_id=2146042396]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenteredStuff" type="VBoxContainer" parent="DeathOverlay/CenterContainer" unique_id=342020197]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Result" type="Label" parent="DeathOverlay/CenterContainer/CenteredStuff" unique_id=1313313183]
+layout_mode = 2
+theme_override_font_sizes/font_size = 47
+text = "You Crashed"
+horizontal_alignment = 1
+
+[node name="Options" type="VBoxContainer" parent="DeathOverlay/CenterContainer/CenteredStuff" unique_id=359097389]
+layout_mode = 2
+theme = SubResource("Theme_85llr")
+theme_override_constants/separation = 10
+
+[node name="RestartLevel" type="Button" parent="DeathOverlay/CenterContainer/CenteredStuff/Options" unique_id=431293875]
+custom_minimum_size = Vector2(313, 48)
+layout_mode = 2
+text = "Restart Level"
+
+[node name="BackToLevelSelect" type="Button" parent="DeathOverlay/CenterContainer/CenteredStuff/Options" unique_id=287249634]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Back to Level Selection"
+
+[node name="BackToMainMenu" type="Button" parent="DeathOverlay/CenterContainer/CenteredStuff/Options" unique_id=1365960043]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Back to Main Menu"
