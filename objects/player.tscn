@@ -4,7 +4,10 @@
 [ext_resource type="Script" uid="uid://cjapoekc1owte" path="res://objects/player.gd" id="1_uxov2"]
 [ext_resource type="PackedScene" uid="uid://4cxamvjdixab" path="res://ui.tscn" id="2_ykyjo"]
 
-[node name="Player" type="Node2D" unique_id=2037975965]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85llr"]
+size = Vector2(52, 60)
+
+[node name="Player" type="Area2D" unique_id=607288202]
 script = ExtResource("1_uxov2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1099809330]
@@ -15,7 +18,12 @@ texture = ExtResource("1_eqqp1")
 visible = false
 limit_left = 0
 limit_right = 1280
+limit_bottom = 720
 
 [node name="UI" parent="Camera2D" unique_id=869151164 instance=ExtResource("2_ykyjo")]
 layer = 0
 visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1103750422]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_85llr")

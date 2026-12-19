@@ -9,10 +9,26 @@ extends CanvasLayer
 @onready var quit_level: Button = $TopUI/MenuOptions/PauseMenu/PauseOptions/QuitLevel
 @onready var open_settings: Button = $TopUI/MenuOptions/PauseMenu/PauseOptions/OpenSettings
 
+@onready var level_progress: ProgressBar = $TopUI/LevelProgressCentering/LevelProgress
+@onready var level_progress_label: Label = $TopUI/LevelProgressCentering/LevelProgressLabel
+
+@onready var level: Level = get_tree().current_scene
+
 func _ready() -> void:
+	# Pause menu buttons
 	menu_button.pressed.connect(func(): menu_options.visible = true)
 	resume_level.pressed.connect(func(): menu_options.visible = false)
 	quit_level.pressed.connect(func(): Global.enter_menu(Global.Menus.LevelSelectMenu))
-	open_settings.pressed.connect(func(): 
-		Global.enter_menu(Global.Menus.SettingsMenu)
-	)
+	open_settings.pressed.connect(func(): Global.enter_menu(Global.Menus.SettingsMenu))
+	
+	# Progress bar
+	level_progress.value = 0.0
+	level_progress_label.text = "Level Completion: " + float2percent(0.0)
+
+func float2percent(i: float) -> String:
+	return "%0.f%%" % (100 * i)
+
+func _physics_process(_delta: float) -> void:
+	var level_completion: float = clampf(-(level.player.global_position.y - Global.SCREEN_HEIGHT) / (level.get_length() + Global.SCREEN_HEIGHT), 0.0, 1.0)
+	level_progress.value = level_completion
+	level_progress_label.text = "Level Completion: " + float2percent(level_completion)

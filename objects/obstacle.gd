@@ -1,4 +1,4 @@
-class_name Obstacle extends Node2D
+class_name Obstacle extends Area2D
 
 @export var spinning: bool = false
 @export var track_player: bool = false
@@ -26,3 +26,5 @@ func _physics_process(_delta: float) -> void:
 			global_position.y -= speed
 		elif player.global_position.y - global_position.y > speed:
 			global_position.y += speed
+	
+	

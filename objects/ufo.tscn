@@ -3,8 +3,16 @@
 [ext_resource type="Script" uid="uid://cjb5dc41o0rq0" path="res://objects/obstacle.gd" id="1_gnper"]
 [ext_resource type="Texture2D" uid="uid://tlbjos3w3jo4" path="res://assets/ufo.svg" id="2_1ov1e"]
 
-[node name="UFO" type="Node2D" unique_id=456201241]
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ov1e"]
+radius = 51.0
+
+[node name="UFO" type="Area2D" unique_id=379175967]
 script = ExtResource("1_gnper")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1742477430]
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_1ov1e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=27478400]
+position = Vector2(0, -20)
+shape = SubResource("CircleShape2D_1ov1e")
