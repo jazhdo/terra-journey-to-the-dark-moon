@@ -113,23 +113,23 @@ theme_override_font_sizes/font_size = 59
 text = "Game Paused"
 horizontal_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TopUI/MenuOptions/PauseMenu" unique_id=2006271421]
+[node name="PauseOptions" type="VBoxContainer" parent="TopUI/MenuOptions/PauseMenu" unique_id=2006271421]
 layout_mode = 2
 theme_override_constants/separation = 11
 
-[node name="ResumeLevel" type="Button" parent="TopUI/MenuOptions/PauseMenu/VBoxContainer" unique_id=1252377697]
+[node name="ResumeLevel" type="Button" parent="TopUI/MenuOptions/PauseMenu/PauseOptions" unique_id=1252377697]
 custom_minimum_size = Vector2(400, 62)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Resume Level"
 
-[node name="QuitLevel" type="Button" parent="TopUI/MenuOptions/PauseMenu/VBoxContainer" unique_id=1821971810]
+[node name="QuitLevel" type="Button" parent="TopUI/MenuOptions/PauseMenu/PauseOptions" unique_id=1821971810]
 custom_minimum_size = Vector2(400, 62)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Quit Level"
 
-[node name="OpenSettings" type="Button" parent="TopUI/MenuOptions/PauseMenu/VBoxContainer" unique_id=574877166]
+[node name="OpenSettings" type="Button" parent="TopUI/MenuOptions/PauseMenu/PauseOptions" unique_id=574877166]
 custom_minimum_size = Vector2(400, 62)
 layout_mode = 2
 size_flags_horizontal = 4

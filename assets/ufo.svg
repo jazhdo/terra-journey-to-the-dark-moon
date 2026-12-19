@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<svg width="640" height="480" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+ <!-- Created with SVG-edit - https://github.com/SVG-Edit/svgedit-->
+ <g class="layer">
+  <title>Layer 1</title>
+  <g id="svg_24" transform="matrix(3.33439, 0, 0, 3.77361, -681.985, -652.643)">
+   <ellipse fill="#00ffff" stroke="#6b645e" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="299" cy="217.4" rx="55" ry="44" id="svg_22"/>
+   <ellipse fill="#7f7f7f" stroke="#6b645e" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="300.5" cy="233.4" rx="95.5" ry="31" id="svg_21"/>
+   <ellipse fill="#00ffff" stroke="#6b645e" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="299" cy="210.4" rx="54" ry="19" id="svg_23"/>
+  </g>
+ </g>
+</svg>

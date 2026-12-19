@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c750abii7adl7"]
+
+[ext_resource type="Texture2D" uid="uid://bji4pnffp6330" path="res://assets/star_animation.png" id="1_mde7r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vt2q"]
+atlas = ExtResource("1_mde7r")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbcao"]
+atlas = ExtResource("1_mde7r")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fk3gc"]
+atlas = ExtResource("1_mde7r")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8r4lp"]
+atlas = ExtResource("1_mde7r")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_85llr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vt2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbcao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fk3gc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8r4lp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="Star" type="AnimatedSprite2D" unique_id=522288560]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_85llr")
+frame_progress = 0.46192175

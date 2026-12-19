@@ -7,11 +7,8 @@ class_name Obstacle extends Node2D
 @export var follow_player: bool = false
 @export var speed: int = 0
 
-func _ready() -> void:
-	pass # Replace with function body.
-
-func _physics_process(delta: float) -> void:
-	var player: Player = get_tree().get_node("Player")
+func _physics_process(_delta: float) -> void:
+	var player = get_tree().current_scene.find_child("Player")
 	if spinning:
 		rotation_degrees += 1
 	if track_player:
@@ -21,11 +18,11 @@ func _physics_process(delta: float) -> void:
 		sprite.look_at(player.global_position)
 		get_parent().add_child(sprite)
 	if follow_player:
-		if global_position.x > player.global_position.x:
+		if global_position.x - player.global_position.x > speed:
 			global_position.x -= speed
-		elif global_position.x < player.global_position.x:
+		elif player.global_position.x - global_position.x > speed:
 			global_position.x += speed
-		if global_position.y > player.global_position.y:
+		if global_position.y - player.global_position.y > speed:
 			global_position.y -= speed
-		elif global_position.y < player.global_position.y:
+		elif player.global_position.y - global_position.y > speed:
 			global_position.y += speed

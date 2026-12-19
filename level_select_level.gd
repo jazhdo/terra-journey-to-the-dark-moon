@@ -1,5 +1,4 @@
-extends Panel
-class_name LevelSelectLevel
+class_name LevelSelectLevel extends Button
 
 const level_select_level: PackedScene = preload("res://level_select_level.tscn")
 

@@ -11,21 +11,28 @@ corner_radius_bottom_left = 45
 expand_margin_right = 50.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85llr"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+bg_color = Color(0.23137255, 0.23137255, 0.23137255, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+corner_detail = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cms5r"]
-bg_color = Color(0.13, 0.13, 0.13, 0.39215687)
+bg_color = Color(0.32, 0.32, 0.32, 1)
 corner_radius_top_left = 45
 corner_radius_top_right = 45
 corner_radius_bottom_right = 45
 corner_radius_bottom_left = 45
+corner_detail = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhdvr"]
-bg_color = Color(0.18, 0.18, 0.18, 0.39215687)
+bg_color = Color(0.28, 0.28, 0.28, 1)
 corner_radius_top_left = 45
 corner_radius_top_right = 45
 corner_radius_bottom_right = 45
 corner_radius_bottom_left = 45
+corner_detail = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ug0b"]
 bg_color = Color(0.23137255, 0.23137255, 0.23137255, 1)
@@ -85,15 +92,10 @@ offset_bottom = 84.0
 theme_override_font_sizes/font_size = 60
 text = "Settings"
 
-[node name="ExitBox" type="Panel" parent="Margins/Background/Settings/Upper" unique_id=2046797515]
+[node name="ExitButton" type="Button" parent="Margins/Background/Settings/Upper" unique_id=327575320]
 custom_minimum_size = Vector2(91, 91)
 custom_maximum_size = Vector2(91, 91)
 layout_mode = 2
-
-[node name="ExitButton" type="Button" parent="Margins/Background/Settings/Upper/ExitBox" unique_id=327575320]
-layout_mode = 0
-offset_right = 91.0
-offset_bottom = 91.0
 theme_override_colors/font_color = Color(0.9, 0.17099999, 0.17099999, 1)
 theme_override_colors/font_pressed_color = Color(0.9019608, 0.17254902, 0.17254902, 1)
 theme_override_colors/font_hover_color = Color(0.9019608, 0.17254902, 0.17254902, 1)

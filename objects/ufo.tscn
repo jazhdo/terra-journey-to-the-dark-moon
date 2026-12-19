@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dbp2doy4y3ky3"]
+
+[ext_resource type="Script" uid="uid://cjb5dc41o0rq0" path="res://objects/obstacle.gd" id="1_gnper"]
+[ext_resource type="Texture2D" uid="uid://tlbjos3w3jo4" path="res://assets/ufo.svg" id="2_1ov1e"]
+
+[node name="UFO" type="Node2D" unique_id=456201241]
+script = ExtResource("1_gnper")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1742477430]
+texture = ExtResource("2_1ov1e")

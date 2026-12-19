@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://c13fhrqoetdom"]
 
-[ext_resource type="Script" uid="uid://tk2li3b67nar" path="res://objects/space_rock.gd" id="1_dgvxh"]
+[ext_resource type="Script" uid="uid://cjb5dc41o0rq0" path="res://objects/obstacle.gd" id="1_iwu3s"]
 [ext_resource type="Texture2D" uid="uid://bc0pssptmeagj" path="res://assets/space_rock_1.svg" id="2_iwu3s"]
 
 [node name="SpaceRock" type="Node2D" unique_id=381481154]
-script = ExtResource("1_dgvxh")
+script = ExtResource("1_iwu3s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=668601189]
 scale = Vector2(0.5, 0.5)

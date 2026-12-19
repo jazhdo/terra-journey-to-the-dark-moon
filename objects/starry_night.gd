@@ -1,0 +1,21 @@
+extends ReferenceRect
+
+## How many stars there are per 200x200 square
+const star_density: int = 1
+
+const star_scene: PackedScene = preload("res://objects/star.tscn")
+
+func _ready() -> void:
+	var x_sections: int = ceilf(size.x / 200.0) as int
+	var y_sections: int = ceilf(size.y / 200.0) as int
+	print("x", x_sections, "y", y_sections)
+	
+	for x in x_sections:
+		var x_coord_min = (200 * x)
+		for y in y_sections:
+			var y_coord_min = (200 * y)
+			for star_count in star_density:
+				var star: AnimatedSprite2D = star_scene.instantiate()
+				star.position = Vector2(randi_range(x_coord_min, x_coord_min + 200), randi_range(y_coord_min, y_coord_min + 200))
+				add_child(star)
+				get_tree().create_timer(randf_range(0.0, 4.0)).timeout.connect(func(): star.play("default"))

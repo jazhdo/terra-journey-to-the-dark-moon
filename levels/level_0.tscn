@@ -1,9 +1,17 @@
 [gd_scene format=3 uid="uid://pr6lm206b3b2"]
 
 [ext_resource type="PackedScene" uid="uid://du8imow1ja3ip" path="res://objects/player.tscn" id="1_823pn"]
+[ext_resource type="PackedScene" uid="uid://3qtuq343170d" path="res://objects/starry_night.tscn" id="1_yi3jx"]
 [ext_resource type="PackedScene" uid="uid://c13fhrqoetdom" path="res://objects/space_rock.tscn" id="2_823pn"]
+[ext_resource type="PackedScene" uid="uid://dbp2doy4y3ky3" path="res://objects/ufo.tscn" id="3_iss0w"]
 
 [node name="Level0" type="Node2D" unique_id=1166443558]
+
+[node name="StarryNight" parent="." unique_id=985637357 instance=ExtResource("1_yi3jx")]
+custom_minimum_size = Vector2(100, 100)
+offset_top = -6236.0
+offset_right = 1281.0
+offset_bottom = 720.0
 
 [node name="Player" parent="." unique_id=2037975965 instance=ExtResource("1_823pn")]
 position = Vector2(640.00006, 360)
@@ -11,9 +19,16 @@ rotation = -0.00019648719
 
 [node name="SpaceRock" parent="." unique_id=381481154 instance=ExtResource("2_823pn")]
 position = Vector2(275, 176)
+track_player = true
+follow_player = true
+speed = 5
 
 [node name="SpaceRock2" parent="." unique_id=550344586 instance=ExtResource("2_823pn")]
 position = Vector2(483, -332)
 
 [node name="SpaceRock3" parent="." unique_id=527919181 instance=ExtResource("2_823pn")]
 position = Vector2(950, 112)
+spinning = true
+
+[node name="UFO" parent="." unique_id=456201241 instance=ExtResource("3_iss0w")]
+position = Vector2(1071, -134)

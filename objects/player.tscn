@@ -13,6 +13,9 @@ texture = ExtResource("1_eqqp1")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=636795123]
 visible = false
+limit_left = 0
+limit_right = 1280
 
 [node name="UI" parent="Camera2D" unique_id=869151164 instance=ExtResource("2_ykyjo")]
+layer = 0
 visible = false

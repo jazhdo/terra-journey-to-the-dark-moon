@@ -3,8 +3,24 @@
 [ext_resource type="Script" uid="uid://qjfxwfug8n6v" path="res://level_select_level.gd" id="1_ea37m"]
 [ext_resource type="Texture2D" uid="uid://box1dj4hm6506" path="res://assets/spaceship_off.svg" id="2_0aow1"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qscc6"]
-bg_color = Color(0.3534376, 0.3534376, 0.3534375, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0aow1"]
+bg_color = Color(0.28235295, 0.28235295, 0.28235295, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fxhmn"]
+bg_color = Color(0.37, 0.37, 0.37, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cwp5t"]
+bg_color = Color(0.33, 0.31350002, 0.31350002, 1)
 corner_radius_top_left = 45
 corner_radius_top_right = 45
 corner_radius_bottom_right = 45
@@ -14,13 +30,15 @@ corner_detail = 20
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ug0b"]
 bg_color = Color(0.54, 0.54, 0.54, 0.49803922)
 
-[node name="Level" type="Panel" unique_id=590478572]
+[node name="Level" type="Button" unique_id=392714060]
 clip_children = 2
 custom_minimum_size = Vector2(150, 150)
 custom_maximum_size = Vector2(150, 150)
 offset_right = 150.0
 offset_bottom = 150.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_qscc6")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0aow1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fxhmn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cwp5t")
 script = ExtResource("1_ea37m")
 
 [node name="Image" type="TextureRect" parent="." unique_id=1528708790]

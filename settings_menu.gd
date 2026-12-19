@@ -1,13 +1,15 @@
 class_name SettingsMenu extends Menu
 
 # Nodes
-@onready var exit_button: Button = $Margins/Background/Settings/Upper/ExitBox/ExitButton
+@onready var exit_button: Button = $Margins/Background/Settings/Upper/ExitButton
 @onready var keybinds: VBoxContainer = $Margins/Background/Settings/Choices/MarginGiver/ScrollGiver/Keybinds
 
 # Keybind data
 var keybind_listening: bool
 var keybind_listening_bind: String
 var keybind_listening_button: Button
+
+var remove_parent: bool = false
 
 func _ready() -> void:
 	exit_button.pressed.connect(_remove)
@@ -36,8 +38,11 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _remove() -> void:
+	var node_to_remove: Node = self
+	if remove_parent: node_to_remove = get_parent()
+	
 	var tween: Tween = create_tween()
 	tween.set_trans(Tween.TRANS_QUAD)
 	tween.set_ease(Tween.EASE_IN)
 	tween.tween_property(self, "position", Vector2(Global.SCREEN_WIDTH, 0), 0.7)
-	tween.finished.connect(queue_free)
+	tween.finished.connect(node_to_remove.queue_free)
