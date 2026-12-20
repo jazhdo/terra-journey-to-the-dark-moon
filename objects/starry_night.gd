@@ -5,7 +5,7 @@ const star_density: int = 1
 
 const star_scene: PackedScene = preload("res://objects/star.tscn")
 
-@onready var level: Level = get_tree().current_scene
+@onready var level: Level = Global.get_current_level()
 
 var stars: Array[AnimatedSprite2D] = []
 

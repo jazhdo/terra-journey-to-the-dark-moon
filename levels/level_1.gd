@@ -1,7 +1,7 @@
 class_name Level1 extends Level
 
 func get_length() -> int:
-	return 0
+	return 20000
 
 func enter_sublevel() -> void:
 	pass

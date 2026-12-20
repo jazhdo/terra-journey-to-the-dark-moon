@@ -21,7 +21,7 @@ extends CanvasLayer
 @onready var death_option_level: Button = $DeathOverlay/CenterContainer/CenteredStuff/Options/BackToLevelSelect
 @onready var death_option_menu: Button = $DeathOverlay/CenterContainer/CenteredStuff/Options/BackToMainMenu
 
-@onready var level: Level = get_tree().current_scene
+@onready var level: Level = Global.get_current_level()
 @onready var player: Player = get_parent().get_parent()
 
 func _ready() -> void:
@@ -55,7 +55,7 @@ func _physics_process(_delta: float) -> void:
 func show_death_screen(message: String) -> void:
 	level.pause()
 	death_message.text = message
-	death_option_restart.pressed.connect(func(): Global.enter_level(Global.get_current_level()))
+	death_option_restart.pressed.connect(func(): Global.enter_level(Global.get_current_level_int()))
 	death_option_level.pressed.connect(func(): Global.enter_menu(Global.Menus.LevelSelectMenu))
 	death_option_menu.pressed.connect(func(): Global.enter_menu(Global.Menus.MainMenu))
 	death_overlay.visible = true

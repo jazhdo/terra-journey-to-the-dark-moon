@@ -9,7 +9,9 @@ const SCREEN_HEIGHT = 720
 const SCREEN_WIDTH = 1280
 
 # Levels
+## The current level's int or null if no level is current
 var _current_level: Variant = null
+var _current_level_object: Level = null
 const levels: Dictionary[String, Texture2D] = {
 	"Tutorial": preload("res://assets/spaceship_off.svg"),
 	"Lift Off": preload("res://assets/spaceship_on.svg")
@@ -53,8 +55,12 @@ func save_setting(section: String, key: String, value: Variant) -> void:
 	_settings_file.set_value(section, key, value)
 	_settings_file.save(_SETTINGS_PATH)
 
+## Returns the current level or null
+func get_current_level() -> Level:
+	return _current_level_object
+
 ## Returns the current level int or null
-func get_current_level() -> Variant:
+func get_current_level_int() -> Variant:
 	return _current_level
 
 ## Returns the PackedScene obj for the level
@@ -67,8 +73,27 @@ func get_menu_scene(scene_id: int) -> PackedScene:
 
 ## Enters a level
 func enter_level(level_id: int) -> void:
-	get_tree().change_scene_to_packed(level_scenes[level_id])
+	var old_scene: Node = get_tree().current_scene
+	var level: Level = level_scenes[level_id].instantiate()
+	
+	# Update current level
+	_current_level_object = level
 	_current_level = level_id
+	
+	# Change level to the new level
+	get_tree().root.add_child(level)
+	get_tree().current_scene = level
+	#level.modulate.a = 0.0
+	#
+	#var tween: Tween = create_tween()
+	#tween.set_ease(Tween.EASE_IN)
+	#tween.set_trans(Tween.TRANS_LINEAR)
+	#tween.tween_property(level, "modulate:a", 1.0, 0.5)
+	#tween.parallel().tween_property(old_scene, "modulate:a", 0.0, 0.5)
+	
+	#await tween.finished
+	
+	old_scene.queue_free()
 
 ## Enters a menu (Levels selection or main) and returns whether or not the change was successful
 func enter_menu(to_id: Menus) -> bool:
@@ -99,15 +124,16 @@ func enter_menu(to_id: Menus) -> bool:
 			instance.modulate.a = 0
 			
 			_current_level = null
+			_current_level_object = null
 			
 			# Fade into view
 			tween.set_trans(Tween.TRANS_LINEAR)
 			tween.set_ease(Tween.EASE_OUT_IN)
 			tween.tween_property(instance, "modulate:a", 1, 0.2)
 			
-			# Remove old scene
 			await tween.finished
 			
+			# Remove old scene
 			var old_scene = get_tree().current_scene
 			get_tree().current_scene = instance
 			get_tree().root.remove_child(old_scene)

@@ -7,7 +7,7 @@ signal on_hurt
 
 var won: bool = false
 
-@onready var level: Level = get_tree().current_scene
+@onready var level: Level = Global.get_current_level()
 
 func _ready() -> void:
 	$Camera2D.visible = true

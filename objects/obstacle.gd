@@ -14,7 +14,12 @@ class_name Obstacle extends Area2D
 @export var speed: int = 0
 @export var starting_health: int = 100
 
-@onready var level: Level = get_tree().current_scene
+@export_group("Fly To")
+@export var fly_to: bool = false
+@export var fly_to_target: Vector2
+@export_group("")
+
+@onready var level: Level = Global.get_current_level()
 @onready var health: int = starting_health
 
 var projectile_tick: int = 0
@@ -39,11 +44,16 @@ func _physics_process(_delta: float) -> void:
 			projectile_tick = 0
 		projectile_tick += 1
 	if follow_player:
-		if global_position.x - player.global_position.x > speed:
-			global_position.x -= speed
-		elif player.global_position.x - global_position.x > speed:
-			global_position.x += speed
-		if global_position.y - player.global_position.y > speed:
-			global_position.y -= speed
-		elif player.global_position.y - global_position.y > speed:
-			global_position.y += speed
+		move_towards(player.global_position)
+	if fly_to:
+		move_towards(fly_to_target)
+
+func move_towards(to: Vector2) -> void:
+	if global_position.x - to.x > speed:
+		global_position.x -= speed
+	elif to.x - global_position.x > speed:
+		global_position.x += speed
+	if global_position.y - to.y > speed:
+		global_position.y -= speed
+	elif to.y - global_position.y > speed:
+		global_position.y += speed

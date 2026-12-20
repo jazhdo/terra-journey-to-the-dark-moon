@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c13fhrqoetdom" path="res://objects/space_rock.tscn" id="2_823pn"]
 [ext_resource type="PackedScene" uid="uid://dbp2doy4y3ky3" path="res://objects/ufo.tscn" id="3_iss0w"]
 [ext_resource type="PackedScene" uid="uid://ibrjlvecqldo" path="res://objects/comet.tscn" id="6_7d3si"]
+[ext_resource type="Texture2D" uid="uid://b85xa5e1360qe" path="res://assets/planet_1.svg" id="7_c4pne"]
 [ext_resource type="PackedScene" uid="uid://bqsy7itv284b3" path="res://objects/goal.tscn" id="7_jum3j"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85llr"]
@@ -91,6 +92,7 @@ ticks_per_projectile = 15
 
 [node name="Goal" parent="." unique_id=329173160 instance=ExtResource("7_jum3j")]
 position = Vector2(0, -8720)
+planet_sprite = ExtResource("7_c4pne")
 
 [node name="Player" parent="." unique_id=2037975965 instance=ExtResource("1_823pn")]
 position = Vector2(640.00006, 670)
@@ -104,12 +106,16 @@ invert_enabled = true
 invert_border = 16384.0
 polygon = PackedVector2Array(200, 0, 0, 0, 0, 200, 200, 200)
 
-[node name="Panel" type="Panel" parent="TutorialBackground" unique_id=1914400665]
-offset_right = 246.0
-offset_bottom = 200.0
+[node name="TutorialStuff" type="CanvasLayer" parent="." unique_id=122243970]
+
+[node name="Panel" type="Panel" parent="TutorialStuff" unique_id=1914400665]
+offset_left = 195.0
+offset_top = 377.0
+offset_right = 441.0
+offset_bottom = 577.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_85llr")
 
-[node name="Text" type="VBoxContainer" parent="TutorialBackground/Panel" unique_id=1287108951]
+[node name="Text" type="VBoxContainer" parent="TutorialStuff/Panel" unique_id=1287108951]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -117,17 +123,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Title" type="Label" parent="TutorialBackground/Panel/Text" unique_id=707737020]
+[node name="Title" type="Label" parent="TutorialStuff/Panel/Text" unique_id=707737020]
 layout_mode = 2
 theme_override_font_sizes/font_size = 31
 text = "UFO"
 
-[node name="Description" type="Label" parent="TutorialBackground/Panel/Text" unique_id=1794181846]
+[node name="Description" type="Label" parent="TutorialStuff/Panel/Text" unique_id=1794181846]
 layout_mode = 2
 text = "Encounter a UFO while traveling through spacetime whatever."
 autowrap_mode = 3
 
-[node name="NextButton" type="Button" parent="TutorialBackground/Panel" unique_id=1374765894]
+[node name="NextButton" type="Button" parent="TutorialStuff/Panel" unique_id=1374765894]
 layout_mode = 0
 offset_top = 169.0
 offset_right = 246.0

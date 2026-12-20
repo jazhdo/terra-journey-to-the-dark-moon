@@ -1,6 +1,6 @@
 class_name Projectile extends Area2D
 
-@onready var level: Level = get_tree().current_scene
+@onready var level: Level = Global.get_current_level()
 
 var tracking: bool = false
 var target: Area2D
