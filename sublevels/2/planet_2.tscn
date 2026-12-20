@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://1fg1x7cq0g2k"]
+
+[ext_resource type="Texture2D" uid="uid://dpc2n3ksmkijt" path="res://assets/planet_2.svg" id="1_oy2rf"]
+[ext_resource type="Script" uid="uid://bydptdykvm08" path="res://sublevels/2/planet_2.gd" id="1_s3qg1"]
+[ext_resource type="Texture2D" uid="uid://box1dj4hm6506" path="res://assets/spaceship_off.svg" id="2_gcncw"]
+[ext_resource type="PackedScene" uid="uid://3qqo42yboxh1" path="res://objects/sign.tscn" id="3_s3qg1"]
+[ext_resource type="PackedScene" uid="uid://dnlso35bq2h2n" path="res://sublevels/sublevel_player.tscn" id="4_h4ufm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bkfqw"]
+size = Vector2(579.0003, 363.0001)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85llr"]
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cms5r"]
+bg_color = Color(0.36094868, 0.3609487, 0.36094856, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85llr"]
+size = Vector2(371, 287)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhdvr"]
+bg_color = Color(0.36078432, 0.36078432, 0.36078432, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.19614312, 0.19614306, 0.19614309, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b78yt"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Planet2" type="Node2D" unique_id=1630637308]
+script = ExtResource("1_s3qg1")
+
+[node name="Planet" type="Sprite2D" parent="." unique_id=1051229584]
+position = Vector2(639, 6478)
+rotation = -0.62831855
+texture = ExtResource("1_oy2rf")
+
+[node name="Spaceship" type="Sprite2D" parent="Planet" unique_id=413122940]
+position = Vector2(-292, -6122)
+rotation = -0.04712389
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_gcncw")
+
+[node name="Area2D" type="Area2D" parent="Planet/Spaceship" unique_id=760311293]
+position = Vector2(-6340.9546, -7346.8555)
+rotation = 0.047123894
+scale = Vector2(20, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/Spaceship/Area2D" unique_id=147654793]
+position = Vector2(324.49994, 358.49966)
+scale = Vector2(0.9999996, 0.9999996)
+shape = SubResource("RectangleShape2D_bkfqw")
+
+[node name="Label" type="Label" parent="Planet/Spaceship/Area2D" unique_id=1682046103]
+visible = false
+offset_left = 262.00003
+offset_top = 154.99998
+offset_right = 389.00006
+offset_bottom = 177.99998
+text = "Press E to refuel"
+
+[node name="Sign" parent="Planet" unique_id=1869560440 instance=ExtResource("3_s3qg1")]
+position = Vector2(26, -6085)
+sign_text = "You have landed on
+planet 2!"
+
+[node name="Sign2" parent="Planet" unique_id=977482772 instance=ExtResource("3_s3qg1")]
+position = Vector2(324.628, -6078.9834)
+rotation = 0.05235988
+sign_text = "Not far is the sun of this
+solar system. Pass that
+will be the planet of the
+dark moon."
+
+[node name="Sign3" parent="Planet" unique_id=875395087 instance=ExtResource("3_s3qg1")]
+position = Vector2(562.2998, -6060.8804)
+rotation = 0.10471976
+sign_text = "We suspect that there are
+alien outlaws camping
+on that moon. If there are
+any, they will be powerful."
+
+[node name="Sign4" parent="Planet" unique_id=164873946 instance=ExtResource("3_s3qg1")]
+position = Vector2(827.7474, -6031.0874)
+rotation = 0.13962634
+sign_text = "This is again a refueling
+stop. Just go get the fuel
+to the right and you'll
+be on your way."
+
+[node name="Panel" type="Panel" parent="." unique_id=959603547]
+offset_left = 307.0
+offset_top = 87.0
+offset_right = 1100.0
+offset_bottom = 542.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_85llr")
+
+[node name="Area2D" type="Area2D" parent="Panel" unique_id=1612514442]
+
+[node name="Panel" type="Panel" parent="Panel/Area2D" unique_id=611519062]
+offset_left = 59.0
+offset_top = 201.0
+offset_right = 217.0
+offset_bottom = 456.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cms5r")
+
+[node name="Label2" type="Label" parent="Panel/Area2D/Panel" unique_id=1189828464]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -29.0
+offset_right = 156.0
+offset_bottom = -6.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Press E to enter"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel/Area2D" unique_id=1918136563]
+position = Vector2(137.5, 312.5)
+shape = SubResource("RectangleShape2D_85llr")
+
+[node name="Label" type="Label" parent="Panel" unique_id=1235035525]
+layout_mode = 0
+offset_top = 50.0
+offset_right = 793.0
+offset_bottom = 151.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 62
+text = "Fuel Storage Room"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="Panel" unique_id=1486335036]
+layout_mode = 0
+offset_left = 353.0
+offset_top = 201.0
+offset_right = 686.0
+offset_bottom = 382.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bhdvr")
+
+[node name="Panel" type="Panel" parent="Panel/Panel2" unique_id=615255162]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 112.0
+offset_right = 331.0
+offset_bottom = 123.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
+
+[node name="Panel7" type="Panel" parent="Panel/Panel2" unique_id=1741527847]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 50.0
+offset_right = 331.0
+offset_bottom = 61.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
+
+[node name="Panel2" type="Panel" parent="Panel/Panel2" unique_id=630540335]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 2.0
+offset_right = 115.0
+offset_bottom = 179.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
+
+[node name="Panel6" type="Panel" parent="Panel/Panel2" unique_id=1530248075]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 2.0
+offset_right = 59.0
+offset_bottom = 179.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
+
+[node name="Panel4" type="Panel" parent="Panel/Panel2" unique_id=1408977760]
+layout_mode = 0
+offset_left = 158.0
+offset_top = 2.0
+offset_right = 170.0
+offset_bottom = 179.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
+
+[node name="Panel5" type="Panel" parent="Panel/Panel2" unique_id=1467713767]
+layout_mode = 0
+offset_left = 271.0
+offset_top = 2.0
+offset_right = 283.0
+offset_bottom = 179.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
+
+[node name="Panel3" type="Panel" parent="Panel/Panel2" unique_id=568829220]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 2.0
+offset_right = 229.0
+offset_bottom = 179.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
+
+[node name="SublevelPlayer" parent="." unique_id=1116181227 instance=ExtResource("4_h4ufm")]
+position = Vector2(137, -220)

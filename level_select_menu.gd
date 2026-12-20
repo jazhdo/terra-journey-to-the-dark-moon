@@ -7,7 +7,10 @@ func _ready() -> void:
 	
 	var i: int = 0
 	for level in Global.levels:
-		var level_button: LevelSelectLevel = LevelSelectLevel.create(level, Global.levels[level])
-		level_button.pressed.connect(func(): Global.enter_level(i))
-		$LevelsBackground/Scroll/Levels.add_child(level_button)
-		i += 1
+		if i <= Global.unlocked_scenes:
+			var level_button: LevelSelectLevel = LevelSelectLevel.create(level, Global.levels[level])
+			level_button.pressed.connect(func(): Global.enter_level(i))
+			$LevelsBackground/Scroll/Levels.add_child(level_button)
+			i += 1
+		else:
+			return

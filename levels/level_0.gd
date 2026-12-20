@@ -1,7 +1,7 @@
 class_name Level0 extends Level
 
 # Tutorial
-@onready var tutorial_background: Polygon2D = $CanvasLayer/TutorialBackground
+@onready var tutorial_background: CanvasLayer = $CanvasLayer
 @onready var tutorial_canvas_layer: CanvasLayer = $TutorialStuff
 @onready var tutorial_panel: Panel = $TutorialStuff/Panel
 @onready var tutorial_title: Label = $TutorialStuff/Panel/Text/Title
@@ -41,7 +41,7 @@ func _next_tutorial_step() -> void:
 			await get_tree().process_frame
 		else:
 			return
-	tutorial_background.global_position = current.position
+	tutorial_background.get_child(0).global_position = current.position
 	tutorial_title.text = current.title
 	tutorial_description.text = current.description
 	pause()

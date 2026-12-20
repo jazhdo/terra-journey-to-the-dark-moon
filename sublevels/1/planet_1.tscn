@@ -69,9 +69,3 @@ rotation = 0.5532694
 
 [node name="SublevelPlayer" parent="." unique_id=1116181227 instance=ExtResource("6_6qepc")]
 position = Vector2(529, 375)
-
-[node name="FadeToBlack" type="ColorRect" parent="." unique_id=979137756]
-visible = false
-offset_right = 1280.0
-offset_bottom = 720.0
-color = Color(0.06, 0.06, 0.06, 0)

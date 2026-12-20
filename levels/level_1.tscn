@@ -3,16 +3,180 @@
 [ext_resource type="Script" uid="uid://diw3tg7qkbeud" path="res://levels/level_1.gd" id="1_jirdo"]
 [ext_resource type="PackedScene" uid="uid://du8imow1ja3ip" path="res://objects/player.tscn" id="1_vn7o3"]
 [ext_resource type="PackedScene" uid="uid://3qtuq343170d" path="res://objects/starry_night.tscn" id="2_bt44k"]
+[ext_resource type="PackedScene" uid="uid://c13fhrqoetdom" path="res://objects/space_rock.tscn" id="3_l53as"]
 [ext_resource type="PackedScene" uid="uid://bqsy7itv284b3" path="res://objects/goal.tscn" id="3_n46q3"]
+[ext_resource type="PackedScene" uid="uid://dbp2doy4y3ky3" path="res://objects/ufo.tscn" id="4_3sk1a"]
 [ext_resource type="Texture2D" uid="uid://dpc2n3ksmkijt" path="res://assets/planet_2.svg" id="4_btoec"]
+[ext_resource type="PackedScene" uid="uid://ibrjlvecqldo" path="res://objects/comet.tscn" id="5_08mmt"]
 
 [node name="Level1" type="Node2D" unique_id=261340887]
 script = ExtResource("1_jirdo")
 
 [node name="StarryNight" parent="." unique_id=985637357 instance=ExtResource("2_bt44k")]
-offset_top = -20720.0
+offset_top = -21440.0
 offset_right = 1280.0
 offset_bottom = 720.0
+
+[node name="SpaceRock" parent="." unique_id=1352789276 instance=ExtResource("3_l53as")]
+position = Vector2(216, 126)
+
+[node name="SpaceRock2" parent="." unique_id=1033584617 instance=ExtResource("3_l53as")]
+position = Vector2(920, 129)
+
+[node name="SpaceRock3" parent="." unique_id=847857069 instance=ExtResource("3_l53as")]
+position = Vector2(248, -341)
+spinning = true
+
+[node name="SpaceRock4" parent="." unique_id=794388917 instance=ExtResource("3_l53as")]
+position = Vector2(912, -643)
+spinning = true
+
+[node name="SpaceRock5" parent="." unique_id=400445696 instance=ExtResource("3_l53as")]
+position = Vector2(366, -1098)
+spinning = true
+
+[node name="SpaceRock6" parent="." unique_id=1008889597 instance=ExtResource("3_l53as")]
+position = Vector2(745, -1269)
+
+[node name="SpaceRock7" parent="." unique_id=240719267 instance=ExtResource("3_l53as")]
+position = Vector2(1166, -385)
+spinning = true
+
+[node name="SpaceRock8" parent="." unique_id=509281370 instance=ExtResource("3_l53as")]
+position = Vector2(1212, -226)
+spinning = true
+
+[node name="SpaceRock9" parent="." unique_id=1345148622 instance=ExtResource("3_l53as")]
+position = Vector2(60, -324)
+spinning = true
+
+[node name="SpaceRock10" parent="." unique_id=240089835 instance=ExtResource("3_l53as")]
+position = Vector2(424, -383)
+spinning = true
+
+[node name="SpaceRock11" parent="." unique_id=943050355 instance=ExtResource("3_l53as")]
+position = Vector2(184, -1044)
+spinning = true
+
+[node name="SpaceRock12" parent="." unique_id=724718886 instance=ExtResource("3_l53as")]
+position = Vector2(1050, -520)
+spinning = true
+
+[node name="SpaceRock13" parent="." unique_id=1034407142 instance=ExtResource("3_l53as")]
+position = Vector2(524, -1682)
+spinning = true
+
+[node name="SpaceRock14" parent="." unique_id=359471307 instance=ExtResource("3_l53as")]
+position = Vector2(714, -1663)
+spinning = true
+
+[node name="SpaceRock15" parent="." unique_id=1160414785 instance=ExtResource("3_l53as")]
+position = Vector2(928, -1659)
+spinning = true
+
+[node name="SpaceRock16" parent="." unique_id=459198659 instance=ExtResource("3_l53as")]
+position = Vector2(1118, -1658)
+spinning = true
+
+[node name="SpaceRock17" parent="." unique_id=1681602025 instance=ExtResource("3_l53as")]
+position = Vector2(356, -3380)
+spinning = true
+
+[node name="SpaceRock19" parent="." unique_id=368488856 instance=ExtResource("3_l53as")]
+position = Vector2(1176, -3380)
+spinning = true
+
+[node name="SpaceRock20" parent="." unique_id=575496429 instance=ExtResource("3_l53as")]
+position = Vector2(962, -3383)
+spinning = true
+
+[node name="SpaceRock23" parent="." unique_id=77840119 instance=ExtResource("3_l53as")]
+position = Vector2(-941, -7452)
+spinning = true
+follow_player = true
+speed = 1
+
+[node name="SpaceRock25" parent="." unique_id=334786877 instance=ExtResource("3_l53as")]
+position = Vector2(81, -11269)
+spinning = true
+
+[node name="SpaceRock26" parent="." unique_id=2083387342 instance=ExtResource("3_l53as")]
+position = Vector2(1173, -11804)
+spinning = true
+
+[node name="SpaceRock27" parent="." unique_id=800787029 instance=ExtResource("3_l53as")]
+position = Vector2(631, -13183)
+spinning = true
+
+[node name="SpaceRock28" parent="." unique_id=473549432 instance=ExtResource("3_l53as")]
+position = Vector2(126, -14513)
+spinning = true
+
+[node name="SpaceRock29" parent="." unique_id=1673061566 instance=ExtResource("3_l53as")]
+position = Vector2(1100, -15586)
+spinning = true
+
+[node name="SpaceRock30" parent="." unique_id=149657264 instance=ExtResource("3_l53as")]
+position = Vector2(697, -15792)
+spinning = true
+
+[node name="SpaceRock31" parent="." unique_id=554132752 instance=ExtResource("3_l53as")]
+position = Vector2(101, -16524)
+spinning = true
+
+[node name="SpaceRock32" parent="." unique_id=1584819902 instance=ExtResource("3_l53as")]
+position = Vector2(765, -17693)
+spinning = true
+
+[node name="SpaceRock33" parent="." unique_id=210682128 instance=ExtResource("3_l53as")]
+position = Vector2(657, -19903)
+spinning = true
+
+[node name="SpaceRock18" parent="." unique_id=1566590337 instance=ExtResource("3_l53as")]
+position = Vector2(139, -3367)
+spinning = true
+
+[node name="UFO" parent="." unique_id=379175967 instance=ExtResource("4_3sk1a")]
+position = Vector2(654, -4134)
+attack_player = true
+projectile = ExtResource("5_08mmt")
+ticks_per_projectile = 5
+
+[node name="UFO2" parent="." unique_id=475662005 instance=ExtResource("4_3sk1a")]
+position = Vector2(92, -4784)
+attack_player = true
+projectile = ExtResource("5_08mmt")
+ticks_per_projectile = 10
+
+[node name="UFO4" parent="." unique_id=2047695635 instance=ExtResource("4_3sk1a")]
+position = Vector2(661, -9402)
+attack_player = true
+projectile = ExtResource("5_08mmt")
+ticks_per_projectile = 10
+
+[node name="UFO6" parent="." unique_id=698817041 instance=ExtResource("4_3sk1a")]
+position = Vector2(667, -9547)
+attack_player = true
+projectile = ExtResource("5_08mmt")
+ticks_per_projectile = 10
+
+[node name="UFO7" parent="." unique_id=1091482392 instance=ExtResource("4_3sk1a")]
+position = Vector2(667, -9670)
+attack_player = true
+projectile = ExtResource("5_08mmt")
+ticks_per_projectile = 10
+
+[node name="UFO5" parent="." unique_id=1609676188 instance=ExtResource("4_3sk1a")]
+position = Vector2(662, -9261)
+attack_player = true
+projectile = ExtResource("5_08mmt")
+ticks_per_projectile = 10
+
+[node name="UFO3" parent="." unique_id=680140797 instance=ExtResource("4_3sk1a")]
+position = Vector2(1178, -4788)
+attack_player = true
+projectile = ExtResource("5_08mmt")
+ticks_per_projectile = 10
 
 [node name="Goal" parent="." unique_id=1222468588 instance=ExtResource("3_n46q3")]
 position = Vector2(0, -20720)

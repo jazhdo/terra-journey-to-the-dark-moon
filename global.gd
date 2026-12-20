@@ -20,6 +20,7 @@ const level_scenes: Array[PackedScene] = [
 	preload("res://levels/level_0.tscn"),
 	preload("res://levels/level_1.tscn")
 ]
+var unlocked_scenes: int
 
 # Menus
 const menu_scenes: Array[PackedScene] = [
@@ -39,6 +40,7 @@ func _ready() -> void:
 	
 	# Settings
 	_settings_file.load(_SETTINGS_PATH)
+	unlocked_scenes = get_setting("", "unlocked_levels", 0)
 	
 	# Keybinds
 	for keybind in _settings_file.get_section_keys("keybinds"):
@@ -73,6 +75,8 @@ func get_menu_scene(scene_id: int) -> PackedScene:
 
 ## Enters a level
 func enter_level(level_id: int) -> void:
+	unlock_next_scene(level_id - 1)
+	
 	var old_scene: Node = get_tree().current_scene
 	var level: Level = level_scenes[level_id].instantiate()
 	
@@ -94,6 +98,11 @@ func enter_level(level_id: int) -> void:
 	#await tween.finished
 	
 	old_scene.queue_free()
+
+## Unlocks the scene after the current one
+func unlock_next_scene(current_scene: int) -> void:
+	unlocked_scenes = max(current_scene + 1, unlocked_scenes)
+	save_setting("", "unlocked_levels", unlocked_scenes)
 
 ## Enters a menu (Levels selection or main) and returns whether or not the change was successful
 func enter_menu(to_id: Menus) -> bool:
