@@ -1,7 +1,7 @@
 class_name Level0 extends Level
 
 # Tutorial
-@onready var tutorial_background: Polygon2D = $TutorialBackground
+@onready var tutorial_background: Polygon2D = $CanvasLayer/TutorialBackground
 @onready var tutorial_canvas_layer: CanvasLayer = $TutorialStuff
 @onready var tutorial_panel: Panel = $TutorialStuff/Panel
 @onready var tutorial_title: Label = $TutorialStuff/Panel/Text/Title

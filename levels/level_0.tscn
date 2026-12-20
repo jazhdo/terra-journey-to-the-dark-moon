@@ -98,15 +98,29 @@ planet_sprite = ExtResource("7_c4pne")
 position = Vector2(640.00006, 670)
 rotation = -0.00019648719
 
-[node name="TutorialBackground" type="Polygon2D" parent="." unique_id=211417222]
-visible = false
-position = Vector2(195, 377)
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=275426347]
+layer = 2
+follow_viewport_enabled = true
+
+[node name="TutorialBackground" type="Polygon2D" parent="CanvasLayer" unique_id=211417222]
 color = Color(0.34407577, 0.34407574, 0.34407574, 0.5019608)
 invert_enabled = true
 invert_border = 16384.0
 polygon = PackedVector2Array(200, 0, 0, 0, 0, 200, 200, 200)
 
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=5138507]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -9440.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
 [node name="TutorialStuff" type="CanvasLayer" parent="." unique_id=122243970]
+layer = 3
 
 [node name="Panel" type="Panel" parent="TutorialStuff" unique_id=1914400665]
 offset_left = 195.0
