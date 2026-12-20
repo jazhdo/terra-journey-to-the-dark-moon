@@ -45,11 +45,16 @@ func _physics_process(_delta: float) -> void:
 		level.pause()
 		
 		var tween: Tween = create_tween()
-		tween.set_ease(Tween.EASE_IN)
+		tween.set_ease(Tween.EASE_OUT)
 		tween.set_trans(Tween.TRANS_LINEAR)
 		tween.tween_property(self, "global_position", Vector2(Global.SCREEN_WIDTH / 2.0, -level.get_length() - 650), 5.0)
 		tween.tween_property(self, "scale", Vector2(0.1, 0.1), 5.0)
 		tween.set_trans(Tween.TRANS_LINEAR)
 		tween.parallel().tween_property(self, "global_position:y", -level.get_length() - 600, 5.0)
 		
+		await tween.finished
+		
+		$Sprite2D.texture = load("res://assets/spaceship_off.svg")
+		
 		# TODO: Sublevel type thing entering here
+		level.enter_sublevel()

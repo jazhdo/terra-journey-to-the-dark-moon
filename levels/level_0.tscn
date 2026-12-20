@@ -8,15 +8,49 @@
 [ext_resource type="PackedScene" uid="uid://ibrjlvecqldo" path="res://objects/comet.tscn" id="6_7d3si"]
 [ext_resource type="PackedScene" uid="uid://bqsy7itv284b3" path="res://objects/goal.tscn" id="7_jum3j"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85llr"]
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+corner_detail = 20
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cms5r"]
+bg_color = Color(0.37, 0.37, 0.37, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhdvr"]
+bg_color = Color(0.28, 0.28, 0.28, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b78yt"]
+bg_color = Color(0.32, 0.32, 0.32, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 20
+
 [node name="Level0" type="Node2D" unique_id=1166443558]
 script = ExtResource("1_foxie")
 
 [node name="StarryNight" parent="." unique_id=985637357 instance=ExtResource("1_yi3jx")]
 custom_minimum_size = Vector2(100, 100)
-offset_left = 70.0
-offset_top = -9334.0
-offset_right = 1350.0
-offset_bottom = 826.0
+offset_top = -9440.0
+offset_right = 1280.0
+offset_bottom = 720.0
 
 [node name="SpaceRock" parent="." unique_id=381481154 instance=ExtResource("2_823pn")]
 position = Vector2(401, 181)
@@ -30,10 +64,30 @@ spinning = true
 position = Vector2(1017, -227)
 spinning = true
 
+[node name="SpaceRock5" parent="." unique_id=1834695750 instance=ExtResource("2_823pn")]
+position = Vector2(382, -6801)
+spinning = true
+
+[node name="SpaceRock6" parent="." unique_id=1876316588 instance=ExtResource("2_823pn")]
+position = Vector2(906, -4480)
+
 [node name="UFO" parent="." unique_id=456201241 instance=ExtResource("3_iss0w")]
 position = Vector2(1023, -1587)
 attack_player = true
 projectile = ExtResource("6_7d3si")
+
+[node name="UFO2" parent="." unique_id=379175967 instance=ExtResource("3_iss0w")]
+position = Vector2(260, -2573)
+attack_player = true
+projectile = ExtResource("6_7d3si")
+ticks_per_projectile = 15
+tracking_projectile = true
+
+[node name="UFO3" parent="." unique_id=1860879104 instance=ExtResource("3_iss0w")]
+position = Vector2(613, -5587)
+attack_player = true
+projectile = ExtResource("6_7d3si")
+ticks_per_projectile = 15
 
 [node name="Goal" parent="." unique_id=329173160 instance=ExtResource("7_jum3j")]
 position = Vector2(0, -8720)
@@ -43,8 +97,42 @@ position = Vector2(640.00006, 670)
 rotation = -0.00019648719
 
 [node name="TutorialBackground" type="Polygon2D" parent="." unique_id=211417222]
-position = Vector2(923, -1701)
+visible = false
+position = Vector2(195, 377)
 color = Color(0.34407577, 0.34407574, 0.34407574, 0.5019608)
 invert_enabled = true
-invert_border = 746.0
+invert_border = 16384.0
 polygon = PackedVector2Array(200, 0, 0, 0, 0, 200, 200, 200)
+
+[node name="Panel" type="Panel" parent="TutorialBackground" unique_id=1914400665]
+offset_right = 246.0
+offset_bottom = 200.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_85llr")
+
+[node name="Text" type="VBoxContainer" parent="TutorialBackground/Panel" unique_id=1287108951]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="TutorialBackground/Panel/Text" unique_id=707737020]
+layout_mode = 2
+theme_override_font_sizes/font_size = 31
+text = "UFO"
+
+[node name="Description" type="Label" parent="TutorialBackground/Panel/Text" unique_id=1794181846]
+layout_mode = 2
+text = "Encounter a UFO while traveling through spacetime whatever."
+autowrap_mode = 3
+
+[node name="NextButton" type="Button" parent="TutorialBackground/Panel" unique_id=1374765894]
+layout_mode = 0
+offset_top = 169.0
+offset_right = 246.0
+offset_bottom = 200.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_cms5r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bhdvr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b78yt")
+text = "Ok"

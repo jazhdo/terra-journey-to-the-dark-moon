@@ -17,3 +17,5 @@ func pause() -> void:
 func unpause() -> void:
 	on_unpause.emit()
 	paused = false
+
+@abstract func enter_sublevel() -> void
