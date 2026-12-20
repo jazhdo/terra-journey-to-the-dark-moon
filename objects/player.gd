@@ -17,11 +17,10 @@ func _ready() -> void:
 		if body is Obstacle:
 			level.pause()
 			$Camera2D/UI.show_death_screen("You Crashed")
-		if body is Projectile:
+		elif body is Projectile:
 			hurt()
-		if body is GoalBox:
-			won = true
-			level.pause()
+		elif body is Goal and won:
+			pass
 	)
 
 func hurt() -> void:
@@ -40,3 +39,17 @@ func _physics_process(_delta: float) -> void:
 		global_position.x += speed
 	
 	global_position.y -= 10
+	
+	if global_position.y <= -level.get_length():
+		won = true
+		level.pause()
+		
+		var tween: Tween = create_tween()
+		tween.set_ease(Tween.EASE_IN)
+		tween.set_trans(Tween.TRANS_LINEAR)
+		tween.tween_property(self, "global_position", Vector2(Global.SCREEN_WIDTH / 2.0, -level.get_length() - 650), 5.0)
+		tween.tween_property(self, "scale", Vector2(0.1, 0.1), 5.0)
+		tween.set_trans(Tween.TRANS_LINEAR)
+		tween.parallel().tween_property(self, "global_position:y", -level.get_length() - 600, 5.0)
+		
+		# TODO: Sublevel type thing entering here

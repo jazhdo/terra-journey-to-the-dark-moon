@@ -9,10 +9,11 @@ signal on_pause
 signal on_unpause
 var paused = false
 
-# (Un)Pause
+## Pauses the game objects
 func pause() -> void:
 	on_pause.emit()
 	paused = true
+## Unpauses the game objects
 func unpause() -> void:
 	on_unpause.emit()
 	paused = false

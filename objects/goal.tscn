@@ -1,22 +1,19 @@
 [gd_scene format=3 uid="uid://bqsy7itv284b3"]
 
 [ext_resource type="Script" uid="uid://cynohg87oyvn4" path="res://objects/goal.gd" id="1_i726j"]
-[ext_resource type="Script" uid="uid://bfdaugy2gvcel" path="res://objects/goal_box.gd" id="2_44lh3"]
 [ext_resource type="Texture2D" uid="uid://b85xa5e1360qe" path="res://assets/planet_1.svg" id="2_c3dbx"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_c3dbx"]
-radius = 239.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_44lh3"]
+radius = 238.0
 
-[node name="Goal" type="ReferenceRect" unique_id=329173160]
-custom_minimum_size = Vector2(1280, 720)
-border_color = Color(0, 1, 0, 1)
+[node name="Goal" type="Area2D" unique_id=1222468588]
 script = ExtResource("1_i726j")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1967550942]
-script = ExtResource("2_44lh3")
-
-[node name="Planet" type="Sprite2D" parent="Area2D" unique_id=1402308985]
+[node name="Planet" type="Sprite2D" parent="." unique_id=1402308985]
+position = Vector2(640, 360)
+scale = Vector2(0.04, 0.04)
 texture = ExtResource("2_c3dbx")
 
-[node name="Boundary" type="CollisionShape2D" parent="Area2D" unique_id=705398099]
-shape = SubResource("CircleShape2D_c3dbx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=543458235]
+position = Vector2(640, 360)
+shape = SubResource("CircleShape2D_44lh3")
