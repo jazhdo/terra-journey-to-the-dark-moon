@@ -144,7 +144,12 @@ layout_mode = 2
 bind = "left"
 title = "Left"
 
-[node name="LeftKeybindBackground" parent="Margins/Background/Settings/Choices/MarginGiver/ScrollGiver/Keybinds" unique_id=923792574 instance=ExtResource("3_mlw3h")]
+[node name="Right" parent="Margins/Background/Settings/Choices/MarginGiver/ScrollGiver/Keybinds" unique_id=923792574 instance=ExtResource("3_mlw3h")]
 layout_mode = 2
 bind = "right"
 title = "Right"
+
+[node name="Interact" parent="Margins/Background/Settings/Choices/MarginGiver/ScrollGiver/Keybinds" unique_id=1401680473 instance=ExtResource("3_mlw3h")]
+layout_mode = 2
+bind = "interact"
+title = "Interact"

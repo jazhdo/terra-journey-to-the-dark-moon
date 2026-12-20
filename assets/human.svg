@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<svg width="640" height="480" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+ <!-- Created with SVG-edit - https://github.com/SVG-Edit/svgedit-->
+ <g class="layer">
+  <title>Layer 1</title>
+  <ellipse fill="#00007f" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="124.75" cy="419" rx="35.5" ry="60" id="svg_8"/>
+  <ellipse fill="#00007f" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="36.25" cy="419.75" rx="35.5" ry="60" id="svg_7"/>
+  <rect fill="#7f7f00" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" x="-0.25" y="130.75" width="161" height="241" id="svg_6"/>
+  <ellipse fill="#ffd4aa" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" cx="80.75" cy="80.75" rx="80" ry="80" id="svg_5"/>
+  <ellipse fill="#ffffff" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="48.75" cy="57.58" rx="21" ry="15" id="svg_9"/>
+  <ellipse fill="#ffffff" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="111.75" cy="58" rx="21" ry="15" id="svg_10"/>
+  <ellipse fill="#7f0000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="77.25" cy="122.75" rx="23.5" ry="6" id="svg_11"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="48.75" cy="57.75" rx="7" ry="7" id="svg_12"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="111.75" cy="58" rx="7" ry="7" id="svg_13"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="77.75" cy="14.25" rx="40" ry="13.5" id="svg_15"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="137.75" cy="33" rx="40" ry="8" id="svg_17" transform="rotate(38.9635, 125.692, 24.9333) matrix(0.62292, -6.35516e-08, -1.71224e-07, 1.24786, 39.885, -16.246)"/>
+  <ellipse fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" cx="137.75" cy="33" rx="40" ry="8" id="svg_18" transform="rotate(-35.2127, 31.9114, 24.524) matrix(0.619443, -1.12312e-07, -1.67322e-07, 1.3097, -53.4169, -18.6959)"/>
+  <rect fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" fill-opacity="null" x="37.25" y="16.75" width="83" height="13" id="svg_19"/>
+  <text fill="#000000" stroke="#000000" stroke-width="0" stroke-dasharray="null" stroke-linejoin="null" stroke-linecap="null" stroke-opacity="null" x="184.25" y="176.75" id="svg_20" font-size="24" font-family="Sans-serif" text-anchor="middle" xml:space="preserve" transform="matrix(0.732209, 0, 0, 1.20525, -54.6596, -13.0463)">Mission Dark Moon</text>
+ </g>
+</svg>

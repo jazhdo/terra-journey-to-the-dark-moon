@@ -4,13 +4,26 @@
 [ext_resource type="Texture2D" uid="uid://b85xa5e1360qe" path="res://assets/planet_1.svg" id="2_arxrm"]
 [ext_resource type="Texture2D" uid="uid://box1dj4hm6506" path="res://assets/spaceship_off.svg" id="3_6i76h"]
 [ext_resource type="PackedScene" uid="uid://3qqo42yboxh1" path="res://objects/sign.tscn" id="4_arxrm"]
+[ext_resource type="PackedScene" uid="uid://chv5dnfpnh2lh" path="res://objects/rocket_fuel.tscn" id="5_6i76h"]
+[ext_resource type="PackedScene" uid="uid://dnlso35bq2h2n" path="res://sublevels/sublevel_player.tscn" id="6_6qepc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85llr"]
+size = Vector2(579.0003, 363.0001)
 
 [node name="Planet1" type="Node2D" unique_id=369875829]
 script = ExtResource("1_kyc2o")
 
 [node name="Planet" type="Sprite2D" parent="." unique_id=890985651]
-position = Vector2(626, 6616)
+position = Vector2(626, 6474)
 texture = ExtResource("2_arxrm")
+
+[node name="Sign" parent="Planet" unique_id=1869560440 instance=ExtResource("4_arxrm")]
+position = Vector2(72, -6089)
+rotation = 0.0052359877
+scale = Vector2(0.99999994, 0.99999994)
+sign_text = "Welcome to Planet 1!
+Use your left and right
+keybinds to move around."
 
 [node name="Spaceship" type="Sprite2D" parent="Planet" unique_id=1273360864]
 position = Vector2(-292, -6122)
@@ -18,6 +31,47 @@ rotation = -0.04712389
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("3_6i76h")
 
-[node name="Sign" parent="." unique_id=1869560440 instance=ExtResource("4_arxrm")]
-position = Vector2(698, 527)
-sign_text = "Testtest"
+[node name="Area2D" type="Area2D" parent="Planet/Spaceship" unique_id=2106838322]
+position = Vector2(-6340.9546, -7346.8555)
+rotation = 0.047123894
+scale = Vector2(20, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/Spaceship/Area2D" unique_id=213822923]
+position = Vector2(324.49994, 358.49966)
+scale = Vector2(0.9999996, 0.9999996)
+shape = SubResource("RectangleShape2D_85llr")
+
+[node name="Label" type="Label" parent="Planet/Spaceship/Area2D" unique_id=835679058]
+visible = false
+offset_left = 262.00003
+offset_top = 154.99998
+offset_right = 389.00006
+offset_bottom = 177.99998
+text = "Press E to refuel"
+
+[node name="Sign2" parent="Planet" unique_id=890761877 instance=ExtResource("4_arxrm")]
+position = Vector2(348.95734, -6078.129)
+rotation = 0.050614547
+sign_text = "You have run out of fuel :<
+There's some on this planet
+to the right →→→"
+
+[node name="Sign3" parent="Planet" unique_id=2008720447 instance=ExtResource("4_arxrm")]
+position = Vector2(2824.779, -5399.7725)
+rotation = 0.4834562
+sign_text = "You've made it!
+Use your interact keybind
+to pick it up!"
+
+[node name="RocketFuel" parent="Planet" unique_id=619075759 instance=ExtResource("5_6i76h")]
+position = Vector2(3096.3257, -5165.622)
+rotation = 0.5532694
+
+[node name="SublevelPlayer" parent="." unique_id=1116181227 instance=ExtResource("6_6qepc")]
+position = Vector2(529, 375)
+
+[node name="FadeToBlack" type="ColorRect" parent="." unique_id=979137756]
+visible = false
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.06, 0.06, 0.06, 0)

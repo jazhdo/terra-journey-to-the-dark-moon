@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dnlso35bq2h2n"]
+
+[ext_resource type="Texture2D" uid="uid://basnqkxi65p6k" path="res://assets/human.svg" id="1_ikayl"]
+[ext_resource type="Script" uid="uid://k45cwxtnbkqe" path="res://sublevels/sublevel_player.gd" id="1_jpme1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ikayl"]
+size = Vector2(132.5, 395)
+
+[node name="SublevelPlayer" type="Area2D" unique_id=1116181227]
+script = ExtResource("1_jpme1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2045191393]
+position = Vector2(196.5, 0)
+scale = Vector2(0.032, 0.032)
+texture = ExtResource("1_ikayl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1006255549]
+shape = SubResource("RectangleShape2D_ikayl")

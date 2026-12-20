@@ -1,6 +1,6 @@
 @tool class_name Sign extends Node2D
 
-@export var sign_text: String:
+@export_multiline("Sign text here") var sign_text: String:
 	set(new_text):
 		sign_text = new_text
 		if is_node_ready():

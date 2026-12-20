@@ -1,0 +1,1 @@
+class_name SublevelPlayer extends Area2D

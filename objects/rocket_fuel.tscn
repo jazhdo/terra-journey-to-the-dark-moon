@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://chv5dnfpnh2lh"]
+
+[ext_resource type="Script" uid="uid://bqv4wn0ilijdk" path="res://objects/rocket_fuel.gd" id="1_s2uwx"]
+[ext_resource type="Texture2D" uid="uid://c0xq5d8wshwfq" path="res://assets/rocket_fuel.svg" id="1_slg15"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85llr"]
+size = Vector2(300, 200)
+
+[node name="RocketFuel" type="Area2D" unique_id=619075759]
+script = ExtResource("1_s2uwx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1072493092]
+position = Vector2(8.5, 2)
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("1_slg15")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=251772741]
+position = Vector2(0, -34)
+shape = SubResource("RectangleShape2D_85llr")
+
+[node name="Label" type="Label" parent="." unique_id=821729348]
+visible = false
+offset_left = -150.0
+offset_top = -104.0
+offset_right = 150.0
+offset_bottom = -81.0
+text = "Press e to pick up"
+horizontal_alignment = 1

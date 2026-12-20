@@ -20,7 +20,10 @@ func _ready() -> void:
 			keybind_listening_bind = child.get_bind()
 			keybind_listening_button = child.get_keybinder()
 		)
-		child.get_keybinder().text = OS.get_keycode_string((InputMap.action_get_events(child.get_bind())[0] as InputEventKey).physical_keycode)
+		child.get_keybinder().text = get_keybind_text(child.get_bind())
+
+static func get_keybind_text(bind: String) -> String:
+	return OS.get_keycode_string((InputMap.action_get_events(bind)[0] as InputEventKey).physical_keycode)
 
 func _replace_action(action: String, key: Key) -> void:
 	InputMap.action_erase_events(action)
