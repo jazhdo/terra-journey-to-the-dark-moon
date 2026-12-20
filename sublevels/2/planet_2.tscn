@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://box1dj4hm6506" path="res://assets/spaceship_off.svg" id="2_gcncw"]
 [ext_resource type="PackedScene" uid="uid://3qqo42yboxh1" path="res://objects/sign.tscn" id="3_s3qg1"]
 [ext_resource type="PackedScene" uid="uid://dnlso35bq2h2n" path="res://sublevels/sublevel_player.tscn" id="4_h4ufm"]
+[ext_resource type="PackedScene" uid="uid://chv5dnfpnh2lh" path="res://objects/rocket_fuel.tscn" id="6_h4ufm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bkfqw"]
 size = Vector2(579.0003, 363.0001)
@@ -39,6 +40,73 @@ corner_radius_bottom_left = 45
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b78yt"]
 bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qscc6"]
+bg_color = Color(0.28802928, 0.43858317, 0.35450506, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h5ee1"]
+bg_color = Color(0.315863, 0.40541333, 0.41109982, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ug0b"]
+bg_color = Color(0, 1, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cms5r"]
+size = Vector2(100, 100)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stmi3"]
+bg_color = Color(0.85, 0.77562505, 0.2125, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_22e7r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhdvr"]
+size = Vector2(100, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vv4gs"]
+size = Vector2(100, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b78yt"]
+size = Vector2(40, 274)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ug0b"]
+size = Vector2(40, 446)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h5ee1"]
+size = Vector2(40, 383)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qscc6"]
+size = Vector2(269, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stmi3"]
+size = Vector2(806, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22e7r"]
+size = Vector2(844, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_85llr"]
+radius = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vv4gs"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+corner_detail = 20
 
 [node name="Planet2" type="Node2D" unique_id=1630637308]
 script = ExtResource("1_s3qg1")
@@ -101,23 +169,25 @@ stop. Just go get the fuel
 to the right and you'll
 be on your way."
 
-[node name="Panel" type="Panel" parent="." unique_id=959603547]
-offset_left = 307.0
-offset_top = 87.0
-offset_right = 1100.0
-offset_bottom = 542.0
+[node name="Panel" type="Panel" parent="Planet" unique_id=959603547]
+offset_left = 3487.942
+offset_top = -5365.5723
+offset_right = 4280.942
+offset_bottom = -4910.5723
+rotation = 0.62831855
 theme_override_styles/panel = SubResource("StyleBoxFlat_85llr")
 
-[node name="Area2D" type="Area2D" parent="Panel" unique_id=1612514442]
+[node name="Area2D" type="Area2D" parent="Planet/Panel" unique_id=1612514442]
 
-[node name="Panel" type="Panel" parent="Panel/Area2D" unique_id=611519062]
+[node name="Panel" type="Panel" parent="Planet/Panel/Area2D" unique_id=611519062]
 offset_left = 59.0
 offset_top = 201.0
 offset_right = 217.0
 offset_bottom = 456.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_cms5r")
 
-[node name="Label2" type="Label" parent="Panel/Area2D/Panel" unique_id=1189828464]
+[node name="Label2" type="Label" parent="Planet/Panel/Area2D/Panel" unique_id=1189828464]
+visible = false
 layout_mode = 0
 offset_left = 2.0
 offset_top = -29.0
@@ -127,11 +197,11 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Press E to enter"
 horizontal_alignment = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel/Area2D" unique_id=1918136563]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/Panel/Area2D" unique_id=1918136563]
 position = Vector2(137.5, 312.5)
 shape = SubResource("RectangleShape2D_85llr")
 
-[node name="Label" type="Label" parent="Panel" unique_id=1235035525]
+[node name="Label" type="Label" parent="Planet/Panel" unique_id=1235035525]
 layout_mode = 0
 offset_top = 50.0
 offset_right = 793.0
@@ -142,7 +212,7 @@ text = "Fuel Storage Room"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Panel2" type="Panel" parent="Panel" unique_id=1486335036]
+[node name="Panel2" type="Panel" parent="Planet/Panel" unique_id=1486335036]
 layout_mode = 0
 offset_left = 353.0
 offset_top = 201.0
@@ -150,7 +220,7 @@ offset_right = 686.0
 offset_bottom = 382.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_bhdvr")
 
-[node name="Panel" type="Panel" parent="Panel/Panel2" unique_id=615255162]
+[node name="Panel" type="Panel" parent="Planet/Panel/Panel2" unique_id=615255162]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 112.0
@@ -158,7 +228,7 @@ offset_right = 331.0
 offset_bottom = 123.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
 
-[node name="Panel7" type="Panel" parent="Panel/Panel2" unique_id=1741527847]
+[node name="Panel7" type="Panel" parent="Planet/Panel/Panel2" unique_id=1741527847]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 50.0
@@ -166,7 +236,7 @@ offset_right = 331.0
 offset_bottom = 61.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
 
-[node name="Panel2" type="Panel" parent="Panel/Panel2" unique_id=630540335]
+[node name="Panel2" type="Panel" parent="Planet/Panel/Panel2" unique_id=630540335]
 layout_mode = 0
 offset_left = 103.0
 offset_top = 2.0
@@ -174,7 +244,7 @@ offset_right = 115.0
 offset_bottom = 179.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
 
-[node name="Panel6" type="Panel" parent="Panel/Panel2" unique_id=1530248075]
+[node name="Panel6" type="Panel" parent="Planet/Panel/Panel2" unique_id=1530248075]
 layout_mode = 0
 offset_left = 47.0
 offset_top = 2.0
@@ -182,7 +252,7 @@ offset_right = 59.0
 offset_bottom = 179.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
 
-[node name="Panel4" type="Panel" parent="Panel/Panel2" unique_id=1408977760]
+[node name="Panel4" type="Panel" parent="Planet/Panel/Panel2" unique_id=1408977760]
 layout_mode = 0
 offset_left = 158.0
 offset_top = 2.0
@@ -190,7 +260,7 @@ offset_right = 170.0
 offset_bottom = 179.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
 
-[node name="Panel5" type="Panel" parent="Panel/Panel2" unique_id=1467713767]
+[node name="Panel5" type="Panel" parent="Planet/Panel/Panel2" unique_id=1467713767]
 layout_mode = 0
 offset_left = 271.0
 offset_top = 2.0
@@ -198,7 +268,7 @@ offset_right = 283.0
 offset_bottom = 179.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
 
-[node name="Panel3" type="Panel" parent="Panel/Panel2" unique_id=568829220]
+[node name="Panel3" type="Panel" parent="Planet/Panel/Panel2" unique_id=568829220]
 layout_mode = 0
 offset_left = 217.0
 offset_top = 2.0
@@ -207,4 +277,145 @@ offset_bottom = 179.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_b78yt")
 
 [node name="SublevelPlayer" parent="." unique_id=1116181227 instance=ExtResource("4_h4ufm")]
-position = Vector2(137, -220)
+position = Vector2(546, 328)
+
+[node name="FuelStorageMaze" type="CanvasLayer" parent="." unique_id=2039500944]
+visible = false
+
+[node name="MouseMaze" type="Panel" parent="FuelStorageMaze" unique_id=1571796051]
+offset_right = 1280.0
+offset_bottom = 720.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qscc6")
+
+[node name="Background" type="Panel" parent="FuelStorageMaze/MouseMaze" unique_id=840806788]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 140.0
+offset_right = 1252.0
+offset_bottom = 693.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_h5ee1")
+
+[node name="Title" type="Label" parent="FuelStorageMaze/MouseMaze" unique_id=314266993]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 146.0
+theme_override_font_sizes/font_size = 42
+text = "Welcome to the Mouse Maze!
+Navigate through the maze with your mouse to get the fuel."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Finish" type="Area2D" parent="FuelStorageMaze/MouseMaze" unique_id=1455884378]
+position = Vector2(1143, 149)
+
+[node name="Panel" type="Panel" parent="FuelStorageMaze/MouseMaze/Finish" unique_id=1352886419]
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4ug0b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FuelStorageMaze/MouseMaze/Finish" unique_id=1681073159]
+position = Vector2(50, 50)
+shape = SubResource("RectangleShape2D_cms5r")
+
+[node name="RocketFuel" parent="FuelStorageMaze/MouseMaze/Finish" unique_id=619075759 instance=ExtResource("6_h4ufm")]
+position = Vector2(50, 51)
+scale = Vector2(0.5, 0.5)
+
+[node name="Start" type="Panel" parent="FuelStorageMaze/MouseMaze" unique_id=1409812711]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 586.0
+offset_right = 136.0
+offset_bottom = 686.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_stmi3")
+
+[node name="Track" type="Area2D" parent="FuelStorageMaze/MouseMaze" unique_id=1577435917]
+position = Vector2(47, 162)
+
+[node name="Panel" type="Panel" parent="FuelStorageMaze/MouseMaze/Track" unique_id=370821194]
+offset_left = 18.0
+offset_top = 167.0
+offset_right = 58.0
+offset_bottom = 424.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_22e7r")
+
+[node name="Panel3" type="Panel" parent="FuelStorageMaze/MouseMaze/Track" unique_id=98665954]
+offset_left = 299.0
+offset_top = 31.0
+offset_right = 339.0
+offset_bottom = 477.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_22e7r")
+
+[node name="Panel5" type="Panel" parent="FuelStorageMaze/MouseMaze/Track" unique_id=361315099]
+offset_left = 1127.0
+offset_top = 87.0
+offset_right = 1167.0
+offset_bottom = 477.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_22e7r")
+
+[node name="Panel2" type="Panel" parent="FuelStorageMaze/MouseMaze/Track" unique_id=1512032910]
+offset_left = 18.0
+offset_top = 167.0
+offset_right = 339.0
+offset_bottom = 207.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_22e7r")
+
+[node name="Panel4" type="Panel" parent="FuelStorageMaze/MouseMaze/Track" unique_id=1174372273]
+offset_left = 299.0
+offset_top = 437.0
+offset_right = 1154.0
+offset_bottom = 477.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_22e7r")
+
+[node name="Panel6" type="Panel" parent="FuelStorageMaze/MouseMaze/Track" unique_id=477032782]
+offset_left = 299.0
+offset_top = 31.0
+offset_right = 1096.0
+offset_bottom = 46.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_22e7r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FuelStorageMaze/MouseMaze/Track" unique_id=304569891]
+position = Vector2(39, 474)
+shape = SubResource("RectangleShape2D_bhdvr")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="FuelStorageMaze/MouseMaze/Track" unique_id=2082742361]
+position = Vector2(1146, 37)
+shape = SubResource("RectangleShape2D_vv4gs")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="FuelStorageMaze/MouseMaze/Track" unique_id=798405423]
+position = Vector2(38, 304)
+shape = SubResource("RectangleShape2D_b78yt")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="FuelStorageMaze/MouseMaze/Track" unique_id=666706685]
+position = Vector2(319, 254)
+shape = SubResource("RectangleShape2D_4ug0b")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="FuelStorageMaze/MouseMaze/Track" unique_id=1966672250]
+position = Vector2(1147, 245.5)
+shape = SubResource("RectangleShape2D_h5ee1")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="FuelStorageMaze/MouseMaze/Track" unique_id=373792045]
+position = Vector2(181.5, 187)
+shape = SubResource("RectangleShape2D_qscc6")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="FuelStorageMaze/MouseMaze/Track" unique_id=1955089067]
+position = Vector2(727, 38.5)
+shape = SubResource("RectangleShape2D_stmi3")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="FuelStorageMaze/MouseMaze/Track" unique_id=378991919]
+position = Vector2(745, 457)
+shape = SubResource("RectangleShape2D_22e7r")
+
+[node name="Mouse" type="Area2D" parent="FuelStorageMaze/MouseMaze" unique_id=1439150520]
+position = Vector2(86, 636)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FuelStorageMaze/MouseMaze/Mouse" unique_id=896345393]
+shape = SubResource("CircleShape2D_85llr")
+
+[node name="Panel" type="Panel" parent="FuelStorageMaze/MouseMaze/Mouse" unique_id=1218577112]
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 1.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vv4gs")
+metadata/_edit_use_anchors_ = true

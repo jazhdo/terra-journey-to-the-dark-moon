@@ -24,7 +24,7 @@ func _input(_event: InputEvent) -> void:
 		
 		transition_out(player, planet, 1)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if Input.is_action_pressed("left"):
 		planet.rotation_degrees = planet.rotation_degrees + 0.1
 	if Input.is_action_pressed("right"):
