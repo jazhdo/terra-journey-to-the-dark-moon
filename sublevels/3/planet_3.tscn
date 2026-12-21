@@ -2,6 +2,38 @@
 
 [ext_resource type="Script" uid="uid://cvaogeqv2ijk" path="res://sublevels/3/planet_3.gd" id="1_wrp5n"]
 [ext_resource type="Texture2D" uid="uid://bummnatokla1b" path="res://assets/planet_3.svg" id="2_nraj0"]
+[ext_resource type="Texture2D" uid="uid://box1dj4hm6506" path="res://assets/spaceship_off.svg" id="3_to310"]
+[ext_resource type="PackedScene" uid="uid://3qqo42yboxh1" path="res://objects/sign.tscn" id="4_73vqn"]
+[ext_resource type="PackedScene" uid="uid://dnlso35bq2h2n" path="res://sublevels/sublevel_player.tscn" id="5_73vqn"]
+[ext_resource type="Texture2D" uid="uid://brk18xvake7wm" path="res://assets/spaceship_on.svg" id="6_075wn"]
+[ext_resource type="PackedScene" uid="uid://ibrjlvecqldo" path="res://objects/comet.tscn" id="7_85yy1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_075wn"]
+size = Vector2(579.0003, 363.0001)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85llr"]
+bg_color = Color(0.23392546, 0.23392549, 0.23392531, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cms5r"]
+bg_color = Color(0.49354547, 0.49354553, 0.49354535, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_detail = 20
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85llr"]
+size = Vector2(299.99988, 274)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cms5r"]
+size = Vector2(84, 123.375)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhdvr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b78yt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qscc6"]
 
 [node name="Planet3" type="Node2D" unique_id=1889999519]
 script = ExtResource("1_wrp5n")
@@ -9,3 +41,164 @@ script = ExtResource("1_wrp5n")
 [node name="Planet" type="Sprite2D" parent="." unique_id=187838261]
 position = Vector2(640, 6474)
 texture = ExtResource("2_nraj0")
+
+[node name="Spaceship" type="Area2D" parent="Planet" unique_id=1203729522]
+position = Vector2(-626, -6474)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="Sprite2D" type="Sprite2D" parent="Planet/Spaceship" unique_id=378214647]
+position = Vector2(334, 351.99976)
+rotation = -0.047123954
+scale = Vector2(0.050000004, 0.050000004)
+texture = ExtResource("3_to310")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/Spaceship" unique_id=834654209]
+position = Vector2(324.49994, 358.49966)
+scale = Vector2(0.9999996, 0.9999996)
+shape = SubResource("RectangleShape2D_075wn")
+
+[node name="Label" type="Label" parent="Planet/Spaceship" unique_id=1934248351]
+visible = false
+offset_left = 262.00003
+offset_top = 154.99998
+offset_right = 389.00006
+offset_bottom = 177.99998
+text = "Press E to take off"
+
+[node name="Sign" parent="Planet" unique_id=1869560440 instance=ExtResource("4_73vqn")]
+position = Vector2(44, -6088)
+sign_text = "Welcome to the Dark
+Moon's host planet."
+
+[node name="Sign2" parent="Planet" unique_id=1655833321 instance=ExtResource("4_73vqn")]
+position = Vector2(312.4421, -6081.801)
+rotation = 0.034906585
+sign_text = "There is a turret system in
+a room to the right. You
+can use that to shoot
+down the outlaws."
+
+[node name="Sign3" parent="Planet" unique_id=1779359365 instance=ExtResource("4_73vqn")]
+position = Vector2(552.78186, -6065.9043)
+rotation = 0.08726646
+sign_text = "Come right back after
+and you'll leave on the
+spaceship."
+
+[node name="TurretRoom" type="Panel" parent="Planet" unique_id=1566164744]
+offset_left = 3068.5977
+offset_top = -5537.293
+offset_right = 3717.694
+offset_bottom = -5133.727
+rotation = 0.55850536
+theme_override_styles/panel = SubResource("StyleBoxFlat_85llr")
+
+[node name="Title" type="Label" parent="Planet/TurretRoom" unique_id=942301513]
+layout_mode = 0
+offset_left = 87.999756
+offset_top = 59.99951
+offset_right = 557.99976
+offset_bottom = 101.99951
+theme_override_font_sizes/font_size = 30
+text = "Mission Dark Moon Turret Room"
+
+[node name="Door" type="Area2D" parent="Planet/TurretRoom" unique_id=1891256665]
+
+[node name="Panel" type="Panel" parent="Planet/TurretRoom/Door" unique_id=629125020]
+offset_left = 45.999756
+offset_top = 153.99951
+offset_right = 195.99976
+offset_bottom = 403.9995
+theme_override_styles/panel = SubResource("StyleBoxFlat_cms5r")
+
+[node name="Label" type="Label" parent="Planet/TurretRoom/Door" unique_id=8963255]
+visible = false
+offset_left = 45.999756
+offset_top = 130.99951
+offset_right = 195.99976
+offset_bottom = 153.99951
+text = "Press E to enter"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/TurretRoom/Door" unique_id=1606736191]
+position = Vector2(122, 267)
+shape = SubResource("RectangleShape2D_85llr")
+
+[node name="SublevelPlayer" parent="." unique_id=1116181227 instance=ExtResource("5_73vqn")]
+position = Vector2(560, 347)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1000146240]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2015121301]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.05882353, 0.05882353, 0.05882353, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=471849371]
+offset_right = 1280.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 33
+text = "Left and right keybinds to aim, interact key to shoot."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player" type="Area2D" parent="CanvasLayer" unique_id=957118937]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Player" unique_id=1603001916]
+position = Vector2(640, 630)
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("6_075wn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Player" unique_id=1515625831]
+position = Vector2(640, 658.3125)
+shape = SubResource("RectangleShape2D_cms5r")
+
+[node name="Spawns" type="Control" parent="CanvasLayer" unique_id=1506092799]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Marker2D" type="Marker2D" parent="CanvasLayer/Spawns" unique_id=641620910]
+position = Vector2(148, 246)
+
+[node name="Marker2D2" type="Marker2D" parent="CanvasLayer/Spawns" unique_id=874306229]
+position = Vector2(1111, 228)
+
+[node name="Marker2D3" type="Marker2D" parent="CanvasLayer/Spawns" unique_id=1447363792]
+position = Vector2(632, 128)
+
+[node name="Enemies" type="Control" parent="CanvasLayer" unique_id=1090060877]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Comet" parent="CanvasLayer" unique_id=116591684 instance=ExtResource("7_85yy1")]
+visible = false
+script = null
+
+[node name="Label2" type="Label" parent="CanvasLayer" unique_id=1806514329]
+offset_right = 1277.0
+offset_bottom = 593.0
+theme_override_font_sizes/font_size = 57
+text = "This level has been disabled. It has not been created in enough time so it cannot be finished before shipping. This level may come out in another update however.
+Press the button below to finish."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=324341922]
+offset_left = 490.0
+offset_top = 565.0
+offset_right = 787.0
+offset_bottom = 635.0
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_bhdvr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b78yt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qscc6")
+text = "Finish"

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ydwsx43m4xeq"]
+
+[ext_resource type="Script" uid="uid://dosmkls7lj6oj" path="res://sublevels/3/planet_3_enemy.gd" id="1_5px6r"]
+[ext_resource type="Texture2D" uid="uid://tlbjos3w3jo4" path="res://assets/ufo.svg" id="1_snoim"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_85llr"]
+radius = 83.00603
+
+[node name="Planet3Enemy" type="Area2D" unique_id=198074249]
+script = ExtResource("1_5px6r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1499534190]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_snoim")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=227506563]
+position = Vector2(0, -33)
+shape = SubResource("CircleShape2D_85llr")

@@ -16,4 +16,8 @@ func transition_out(player: SublevelPlayer, planet: Node2D, next_level: int) -> 
 	tween2.tween_property(self, "modulate:a", 0.0, 1.0)
 	
 	await tween2.finished
-	Global.enter_level(next_level)
+	
+	if next_level < 0:
+		Global.enter_menu(Global.Menus.MainMenu)
+	else:
+		Global.enter_level(next_level)

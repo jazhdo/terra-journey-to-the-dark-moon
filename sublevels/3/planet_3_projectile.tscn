@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d034ixb2qyaw0"]
+
+[ext_resource type="Script" uid="uid://b5bbdpuhv580n" path="res://sublevels/3/planet_3_projectile.gd" id="1_6ss0s"]
+[ext_resource type="Texture2D" uid="uid://cbuhn1wo8wq0v" path="res://assets/comet.svg" id="2_178cx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_85llr"]
+radius = 15.0
+height = 44.0
+
+[node name="Comet" type="Area2D" unique_id=116591684]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_6ss0s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1052123442]
+position = Vector2(3.5, 31)
+scale = Vector2(0.007, 0.005)
+texture = ExtResource("2_178cx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1366598956]
+position = Vector2(0, 4)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CapsuleShape2D_85llr")
