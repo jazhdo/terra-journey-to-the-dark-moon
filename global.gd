@@ -14,11 +14,13 @@ var _current_level: Variant = null
 var _current_level_object: Level = null
 const levels: Dictionary[String, Texture2D] = {
 	"Tutorial": preload("res://assets/spaceship_off.svg"),
-	"Lift Off": preload("res://assets/spaceship_on.svg")
+	"Lift Off": preload("res://assets/spaceship_on.svg"),
+	"By the Sun": preload("res://assets/sun.svg")
 }
 const level_scenes: Array[PackedScene] = [
 	preload("res://levels/level_0.tscn"),
-	preload("res://levels/level_1.tscn")
+	preload("res://levels/level_1.tscn"),
+	preload("res://levels/level_2.tscn")
 ]
 var unlocked_scenes: int
 

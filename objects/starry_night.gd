@@ -1,4 +1,4 @@
-extends ReferenceRect
+@tool class_name StarryNight extends ReferenceRect
 
 ## How many stars there are per 200x200 square
 const star_density: int = 1

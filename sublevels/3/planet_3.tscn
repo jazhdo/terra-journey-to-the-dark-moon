@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cg3opbgyicavy"]
+
+[ext_resource type="Script" uid="uid://cvaogeqv2ijk" path="res://sublevels/3/planet_3.gd" id="1_wrp5n"]
+[ext_resource type="Texture2D" uid="uid://bummnatokla1b" path="res://assets/planet_3.svg" id="2_nraj0"]
+
+[node name="Planet3" type="Node2D" unique_id=1889999519]
+script = ExtResource("1_wrp5n")
+
+[node name="Planet" type="Sprite2D" parent="." unique_id=187838261]
+position = Vector2(640, 6474)
+texture = ExtResource("2_nraj0")

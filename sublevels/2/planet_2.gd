@@ -22,9 +22,11 @@ var minigame: bool = false
 var minigame_default_mouse: Vector2 = Vector2(86, 636)
 
 func _ready() -> void:
+	fuel_storage_door_text.text = "Press %s to enter" % SettingsMenu.get_keybind_text("interact")
 	fuel_storage_door.area_entered.connect(func(body: Node2D): if body is SublevelPlayer: fuel_storage_door_text.visible = true)
 	fuel_storage_door.area_exited.connect(func(body: Node2D): if body is SublevelPlayer: fuel_storage_door_text.visible = false)
 	
+	spaceship_label.text = "Press %s to refuel" % SettingsMenu.get_keybind_text("interact")
 	spaceship_area.area_entered.connect(func(body: Node2D):
 		if player.get_children().size() > 2 and body is SublevelPlayer:
 			spaceship_label.visible = true

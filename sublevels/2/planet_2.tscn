@@ -113,7 +113,6 @@ script = ExtResource("1_s3qg1")
 
 [node name="Planet" type="Sprite2D" parent="." unique_id=1051229584]
 position = Vector2(639, 6478)
-rotation = -0.62831855
 texture = ExtResource("1_oy2rf")
 
 [node name="Spaceship" type="Sprite2D" parent="Planet" unique_id=413122940]
